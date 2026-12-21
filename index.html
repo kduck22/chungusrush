@@ -53,7 +53,11 @@ button>*{pointer-events:none}
 .label svg{width:1.28em;height:1.14em;filter:drop-shadow(0 2px #0a1130)}
 .tools{gap:clamp(12px,1.35vw,26px);align-items:center}
 .utility{display:grid;place-items:center;background:#22376c;box-shadow:inset 0 var(--pixel) #485d95,inset 0 calc(-1 * var(--pixel)) #152150,0 0 0 var(--pixel) var(--ink),0 calc(1.25 * var(--pixel)) 0 var(--pixel) var(--ink);width:clamp(38px,calc(3.83 * var(--u)),76px);aspect-ratio:1;pointer-events:auto}
-.hometip{position:absolute;left:3%;top:22%;text-align:left;font-size:11px;line-height:1.5;color:var(--gold);letter-spacing:.04em;text-shadow:0 2px 0 var(--ink);pointer-events:none;z-index:5}
+.hometip{position:absolute;left:2%;top:21%;text-align:left;font-size:10px;line-height:1.55;color:var(--cream);letter-spacing:.04em;background:rgba(10,17,48,.92);box-shadow:0 0 0 var(--pixel) var(--ink),inset 0 0 0 2px #e8641b;padding:.7em 2.2em .75em .9em;z-index:5;pointer-events:auto}
+.hometip .tipnote{all:unset;display:inline-block;margin-top:.2em;color:#9fb0dd;font-size:.85em}
+.shareico{width:1.05em;height:1.2em;vertical-align:-.2em;color:#6fb6ff;margin:0 .1em}
+.hometip b{display:block;color:var(--gold);font-weight:normal;margin-bottom:.25em}
+.hometip button{position:absolute;right:.35em;top:.3em;font:inherit;color:var(--cream);background:none;border:0;padding:.3em .45em;cursor:pointer}
 #game:not([data-state="intro"]) .hometip{display:none}
 .zoomtest{width:auto;aspect-ratio:auto;padding:0 .6em;font:inherit;font-size:12px;color:#fff7e6}
 .utility svg{width:52%;height:52%;color:#fff7e6;filter:drop-shadow(0 2px 0 var(--ink))}
@@ -282,7 +286,7 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
       <button id="start" class="primary"><span class="inside"><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M0 0h2v1h2v1h2v2h2v1h2v1h1v1h-1v1H8v1H6v2H4v1H2v1H0Z"/></svg><span id="verb">START RUN</span></span></button>
     </div>
     <div id="speed" hidden><span class="streaks"><i></i><i></i><i></i></span><span id="rate">OWN 25</span><span class="pips" id="pips"><b></b><b></b><b></b><b></b><b></b></span></div>
-    <div class="hometip" id="homeTip" hidden>FOR FULL SCREEN<br>TAP SHARE THEN<br>ADD TO HOME SCREEN</div>
+    <div class="hometip" id="homeTip" hidden><button id="homeTipClose" aria-label="Close">X</button><b>PLAY FULL SCREEN</b><span id="homeSteps">1. TAP <svg class="shareico" viewBox="0 0 12 14" aria-label="share icon"><path fill="currentColor" d="M5 0h2v1h1v1h1v1H7v6H5V3H3V2h1V1h1zM0 5h4v2H2v5h8V7H8V5h4v9H0z"/></svg> BY THE ADDRESS<br>2. ADD TO HOME SCREEN<br>3. PLAY FROM THE NEW ICON<br><span class="tipnote">IN THE X APP. OPEN IN SAFARI FIRST</span></span></div>
     <div class="pads" aria-hidden="true"><span>HURDLE</span><span>TRUCK</span></div>
     <div class="guides" id="help">
       <span class="desktop"><kbd>SPACE</kbd> TRUCK</span>
@@ -1058,7 +1062,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   const round=Math.round, clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
   let width,height,ground,edge,heroX,units,scene,state='intro',race=null;
   let clock=0,prevTime=0,lastPaint=-10,afterHit=-1,camera=0,stepCarry=0,stepNumber=-1;
-  let camZoom=1.38;
+  let camZoom=1.38,tipMode=false;
   if(window.ZOOM_TEST)try{camZoom=+localStorage.getItem('chungusRush2.zoom')||1.38}catch{}
   let shock=0,thaw=0,zoomed=false,fieldScale=1,flash=0,hitstop=0,grow=0,music=[],particles=[],points=[],oldRecord=0,beatBest=false,prevScore=-1,shownRate='',isReady=false;
   let saved=true;
@@ -1902,7 +1906,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     resize();
   }
   async function fullScreen(){
-    if(!document.fullscreenEnabled)return;
+    if(!document.fullscreenEnabled){if(tipMode)ui.homeTip.hidden=!ui.homeTip.hidden;return}
     try{
       if(document.fullscreenElement)await document.exitFullscreen();
       else{
@@ -1945,11 +1949,20 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   window.addEventListener('pagehide',persist);
   window.addEventListener('resize',resize);
   document.addEventListener('fullscreenchange',fullScreenState);
-  if(!document.fullscreenEnabled)ui.expand.hidden=true;
   {
-    const ios=/iP(hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    // iPhones can't go full screen from a web page, so the full-screen button shows Add to Home Screen steps instead.
+    const iphone=/iP(hone|od)/.test(navigator.userAgent);
     const app=navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
-    if(ios&&!app)ui.homeTip.hidden=false;
+    tipMode=iphone&&!app&&!document.fullscreenEnabled;
+    if(!document.fullscreenEnabled&&!tipMode)ui.expand.hidden=true;
+    if(tipMode){
+      // In-app browsers (Instagram, Facebook) have no Add to Home Screen.
+      if(!/Safari\//.test(navigator.userAgent))get('homeSteps').innerHTML='OPEN THIS PAGE IN SAFARI<br>THEN ADD TO HOME SCREEN';
+      get('homeTipClose').addEventListener('click',e=>{e.stopPropagation();ui.homeTip.hidden=true});
+      // Nudge once, on the second visit.
+      let visits=0;try{visits=(+localStorage.getItem('chungusRush2.visits')||0)+1;localStorage.setItem('chungusRush2.visits',visits)}catch{}
+      if(visits===2)ui.homeTip.hidden=false;
+    }
     if(window.ZOOM_TEST&&matchMedia('(pointer:coarse)').matches){
       const steps=[1.06,1.2,1.38];
       ui.zoomTest.hidden=false;ui.zoomTest.textContent='Z '+camZoom;
