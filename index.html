@@ -1940,7 +1940,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       drawTitle(ui.logo,title,intro?'RUSH':'');
       ui.titleText.textContent=intro?'Chungus Rush':title;
       ui.result.hidden=intro;
-      const newBest=lost&&race.score>oldRecord;
+      const newBest=lost&&oldRecord>0&&race.score>oldRecord; // no NEW BEST badge on someone's very first game
       if(!intro){
         ui.result.classList.toggle('record',newBest);
         ui.result.classList.toggle('score',lost);
@@ -2076,7 +2076,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     e.stopPropagation();e.currentTarget.blur();fn();
   });
   root.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,a,input')||e.button!==0||!e.isPrimary)return;
+    if(e.target.closest('button,a,input,form')||e.button!==0||!e.isPrimary)return; // taps in the email box never restart a run
     if(!ui.homeTip.hidden){if(!e.target.closest('.hometip'))ui.homeTip.hidden=true;return}
     e.preventDefault();
     if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();

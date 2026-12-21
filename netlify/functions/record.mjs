@@ -10,8 +10,9 @@ const units = (t) => {
   const a = Math.min(t, 65), b = Math.min(Math.max(t - 65, 0), 80);
   return a * (235 + 1.9 * a) + b * (482 + .325 * b) + Math.max(t - 145, 0) * 534;
 };
-// Generous ceiling: 50% extra distance for Chungus Mode plus 20 bonus yards a second.
-const possible = (t) => units(t) * 1.5 / YARD + 20 * t + 50;
+// Most yards a run of t seconds can score: the distance run, at most 10 bonus yards per
+// opponent beaten (a perfect truck), plus a yard a second for pancakes and spare carrots.
+const possible = (t, beaten) => Math.floor(units(t) / YARD) + 10 * beaten + t + 10;
 
 export default async (request) => {
   const store = getStore('chungus-rush');
@@ -26,8 +27,9 @@ export default async (request) => {
   try { body = await request.json(); } catch { return json({ ok: false }, 400); }
   const yards = Math.floor(Number(body.yards)), tds = Math.floor(Number(body.tds) || 0);
   const beaten = Math.floor(Number(body.beaten) || 0), time = Number(body.time);
+  // Defenders arrive at most about one and a half a second, so 2 a second is a safe ceiling.
   const sane = Number.isFinite(yards) && Number.isFinite(time) && yards > 0 && time > 0 && time < 3600 &&
-    yards <= possible(time) && tds >= 0 && tds <= yards / 75 + 1 && beaten >= 0 && beaten <= time * 3;
+    beaten >= 0 && beaten <= time * 2 + 5 && yards <= possible(time, beaten) && tds >= 0 && tds <= yards / 75 + 1;
   if (!sane) return json({ ok: false, record: false, ...current }, 400);
   if (yards <= current.yards) return json({ ok: true, record: false, ...current });
 
