@@ -31,6 +31,18 @@ export default async (request) => {
   // If the automation is not live yet, still sign the reader up.
   if (!res.ok && res.status !== 429) res = await subscribe(null);
   if (!res.ok) return json({ ok: false, error: 'beehiiv ' + res.status }, 502);
+
+  // Tag every game signup (new or already subscribed) with "chungus".
+  try {
+    const { data } = await res.json();
+    if (data && data.id) {
+      await fetch(`https://api.beehiiv.com/v2/publications/${process.env.BEEHIIV_PUB_ID}/subscriptions/${data.id}/tags`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${process.env.BEEHIIV_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tags: ['chungus'] })
+      });
+    }
+  } catch {}
   return json({ ok: true });
 };
 export const config = { path: '/api/subscribe' };
