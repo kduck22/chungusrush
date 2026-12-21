@@ -106,7 +106,7 @@ h1{font:inherit;margin:0;padding:0;width:100%;position:relative}
  pointer-events:auto;padding:var(--edge);background:var(--ink);
  clip-path:polygon(0 13%,4% 13%,4% 0,96% 0,96% 13%,100% 13%,100% 87%,96% 87%,96% 100%,4% 100%,4% 87%,0 87%);
 }
-.inside{display:flex;align-items:center;justify-content:center;gap:.75em;padding:.74em 1.41em .89em;white-space:nowrap;clip-path:polygon(0 9%,3% 9%,3% 0,97% 0,97% 9%,100% 9%,100% 91%,97% 91%,97% 100%,3% 100%,3% 91%,0 91%);background:linear-gradient(to bottom,#ffdda0 0 7%,#ff9e37 7% 13%,#ff751e 13% 49%,#ff6216 49% 81%,#ee4814 81% 88%,#b42c18 88% 100%);box-shadow:inset var(--edge) 0 #ff9b42,inset calc(-1 * var(--edge)) 0 #de4317}
+.inside{display:flex;align-items:center;justify-content:center;gap:.75em;padding:.74em 1.41em .89em;white-space:nowrap;clip-path:polygon(0 9%,3% 9%,3% 0,97% 0,97% 9%,100% 9%,100% 91%,97% 91%,97% 100%,3% 100%,3% 91%,0 91%);background:linear-gradient(to bottom,#ff9e37 0 13%,#ff751e 13% 49%,#ff6216 49% 81%,#ee4814 81% 88%,#b42c18 88% 100%);box-shadow:inset var(--edge) 0 #ff9b42,inset calc(-1 * var(--edge)) 0 #de4317}
 .primary svg{width:.77em;filter:drop-shadow(0 .12em 0 #ab3616)}
 @media(hover:hover){.utility:hover{background:#355498}.primary:hover{transform:translateY(-3px);filter:brightness(1.08)}}
 .utility:active,.primary:active{transform:translateY(3px)}
@@ -1823,17 +1823,17 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   }
   async function shareScore(){
     if(!race)return;
-    const text=bragText(),url='https://chungusrush.com';
+    const text=shareMsg();
     const card=shareCard();
     const blob=await new Promise(res=>card.toBlob(res,'image/png'));
     const file=blob&&new File([blob],'chungus-rush-score.png',{type:'image/png'});
     try{
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text,url});return}
-      if(navigator.share){await navigator.share({text,url});return}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}
+      if(navigator.share){await navigator.share({text});return}
     }catch(err){if(err&&err.name==='AbortError')return}
     // Desktop fallback: download the card and copy the brag text.
     if(blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='chungus-rush-score.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-    try{await navigator.clipboard.writeText(text+' '+url);ui.share.textContent='CARD SAVED. TEXT COPIED'}catch{ui.share.textContent='CARD SAVED'}
+    try{await navigator.clipboard.writeText(text);ui.share.textContent='CARD SAVED. TEXT COPIED'}catch{ui.share.textContent='CARD SAVED'}
     setTimeout(()=>ui.share.textContent='MORE',2600);
   }
   ui.share.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'more'});shareScore()});
@@ -1842,7 +1842,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     e.stopPropagation();e.currentTarget.blur();
     const brag=root.classList.contains('brag');
     if(matchMedia('(pointer:coarse)').matches&&navigator.share){track('share',{type:'challenge',brag});shareScore()}
-    else{track('share',{type:'challenge-x',brag});window.open('https://x.com/intent/post?text='+encodeURIComponent(bragText())+'&url='+encodeURIComponent(SITE)+'&via='+CREATOR,'_blank','noopener')}
+    else{track('share',{type:'challenge-x',brag});window.open('https://x.com/intent/post?text='+encodeURIComponent(shareMsg()),'_blank','noopener')}
   });
   // One offer per end screen: score tips until they sign up (gear every 4th run), then gear.
   let endRuns=0,offerKind='';
@@ -1853,7 +1853,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     let joinedAlready=false;try{joinedAlready=!!localStorage.getItem('chungusRush2.joined')}catch{}
     const open=ui.join.classList.contains('open')&&!ui.join.classList.contains('done');
     ui.offer.hidden=open;
-    offerKind=!joinedAlready&&endRuns%4!==0?'tips':(endRuns%2?'tee':'jersey');
+    offerKind=joinedAlready?(endRuns%2?'tee':'jersey'):['tips','tee','jersey'][(endRuns-1)%3];
     if(offerKind==='tips'){ui.offerIcon.innerHTML='<img src="data:image/png;base64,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" alt="">';ui.offerHead.textContent='GET FREE TIPS TO BEAT '+race.yards;ui.offerSub.textContent='FROM THE BEARS BY 7 NEWSLETTER'}
     else if(offerKind==='tee'){ui.offerIcon.innerHTML=SHIRT_SVG;ui.offerHead.textContent='GET THE CHUNGUS TEE';ui.offerSub.textContent='BREAKINGT'}
     else{ui.offerIcon.innerHTML=SHIRT_SVG;ui.offerHead.textContent='GET A CHUNGUS JERSEY';ui.offerSub.textContent='FANATICS'}
@@ -1884,13 +1884,15 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       }).catch(()=>{});
   }
   function bragText(){if(!race)return 'Play Chungus Rush';const n=(v,w)=>v+' '+w+(v===1?'':'s');return 'I gained '+n(race.yards,'yard')+', trucked '+n(race.beaten,'opponent')+' and scored '+n(race.tds,'touchdown')+'. Can you beat my score?'}
+  // Full share message: brag line, then the link and the newsletter's X handle on the next line.
+  function shareMsg(){return bragText()+'\n'+SITE+' via @BearsBy7'}
   const SITE='https://chungusrush.com';
-  // Kacper made the game: every X share credits him, and the title screen links to his profile.
+  // Kacper made the game: the title screen links to his X profile.
   const CREATOR='Kacper_Rajwa07';
   get('credit').href='https://x.com/'+CREATOR;
   get('credit').addEventListener('click',e=>{e.stopPropagation();track('creator-follow')});
-  ui.shareX.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'x'});ui.shareX.href='https://x.com/intent/post?text='+encodeURIComponent(bragText())+'&url='+encodeURIComponent(SITE)+'&via='+CREATOR});
-  ui.shareText.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'text'});ui.shareText.href='sms:?&body='+encodeURIComponent(bragText()+' '+SITE)});
+  ui.shareX.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'x'});ui.shareX.href='https://x.com/intent/post?text='+encodeURIComponent(shareMsg())});
+  ui.shareText.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'text'});ui.shareText.href='sms:?&body='+encodeURIComponent(shareMsg())});
   // Computers can't send texts, so Text a Friend only shows on touch phones.
   if(!matchMedia('(pointer:coarse)').matches)ui.shareText.hidden=true;
   // Newsletter signup on the game-over screen. The site's /api/subscribe function
