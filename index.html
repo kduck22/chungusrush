@@ -19,6 +19,7 @@
   <meta name="twitter:description" content="Truck Green Bay, hurdle Detroit, and go full Chungus. How far can you rush?">
   <meta name="twitter:image" content="https://chungusrush.com/og.jpg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="7f247d33-9e7b-4b5e-ac4a-42a3b79a03e6" data-domains="chungusrush.com,www.chungusrush.com"></script>
   <meta name="apple-mobile-web-app-title" content="Chungus Rush">
   <meta name="claude:search" content="A one-button pixel-art football runner game. A Bears running back in a bunny suit charges down the field and the player taps to lower his shoulder and truck oncoming defenders with tight timing. Scored in yards, broken tackles and touchdowns, with a Chungus Mode power-up. Similar to Flappy Bird or an endless runner.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff691e' d='M0 0H16V16H0z'/%3E%3Cpath fill='%23161c39' d='M2 3H7V8H4V11H7V13H2V6H5V5H2ZM9 3H14V5H11V6H14V13H9V11H12V8H9Z'/%3E%3C/svg%3E">
@@ -1377,6 +1378,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       // Freeze the field while Kyle powers up, then the theme kicks in.
       flash=reduced?0:.3;camera=0;hitstop=.6;grow=.6;
     }else if(name==='td'){
+      once('touchdown');
       floating('TOUCHDOWN!',width/2,ground-160*units,'#ffdd4e',1.5);
     }else if(name==='first'){
       floating('1ST DOWN',width/2,ground-130*units,'#d7e3ff',.8);
@@ -1679,7 +1681,8 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   };
   for(const k in LINKS){ui[k].href=LINKS[k];ui[k+'2'].href=LINKS[k]}
   // Shirt button up top: pauses a run and shows the two gear links.
-  function openShop(){if(state==='playing')togglePause();ui.shopMenu.hidden=false}
+  for(const [k,item,from] of [['shirt','tee','end'],['jersey','jersey','end'],['shirt2','tee','shop'],['jersey2','jersey','shop']])ui[k].addEventListener('click',()=>track('gear',{item,from}));
+  function openShop(){track('shop-open');if(state==='playing')togglePause();ui.shopMenu.hidden=false}
   function closeShop(){ui.shopMenu.hidden=true}
   ui.shop.addEventListener('click',e=>{e.stopPropagation();e.currentTarget.blur();ui.shopMenu.hidden?openShop():closeShop()});
   ui.shopClose.addEventListener('click',e=>{e.stopPropagation();closeShop()});
@@ -1716,19 +1719,19 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     try{await navigator.clipboard.writeText(text+' '+url);ui.share.textContent='CARD SAVED. TEXT COPIED'}catch{ui.share.textContent='CARD SAVED'}
     setTimeout(()=>ui.share.textContent='MORE',2600);
   }
-  ui.share.addEventListener('click',e=>{e.stopPropagation();shareScore()});
+  ui.share.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'more'});shareScore()});
   // One-tap shares. These carry text and the link only; the live site's preview image shows on X.
   function bragText(){if(!race)return 'Play Chungus Rush';const n=(v,w)=>v+' '+w+(v===1?'':'s');return 'I gained '+n(race.yards,'yard')+', trucked '+n(race.beaten,'opponent')+' and scored '+n(race.tds,'touchdown')+'. Can you beat my score?'}
   const SITE='https://chungusrush.com';
-  ui.shareX.addEventListener('click',e=>{e.stopPropagation();ui.shareX.href='https://x.com/intent/post?text='+encodeURIComponent(bragText())+'&url='+encodeURIComponent(SITE)});
-  ui.shareText.addEventListener('click',e=>{e.stopPropagation();ui.shareText.href='sms:?&body='+encodeURIComponent(bragText()+' '+SITE)});
+  ui.shareX.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'x'});ui.shareX.href='https://x.com/intent/post?text='+encodeURIComponent(bragText())+'&url='+encodeURIComponent(SITE)});
+  ui.shareText.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'text'});ui.shareText.href='sms:?&body='+encodeURIComponent(bragText()+' '+SITE)});
   // Computers can't send texts, so Text a Friend only shows on touch phones.
   if(!matchMedia('(pointer:coarse)').matches)ui.shareText.hidden=true;
   // Newsletter signup on the game-over screen. The site's /api/subscribe function
   // passes the email to Beehiiv, so the API key never reaches the browser.
   const JOIN_URL='/api/subscribe';
   function joined(){ui.join.classList.add('done');ui.joinOpen.hidden=true;ui.joinMsg.textContent='YOU ARE IN. TIPS ARE IN YOUR INBOX.'}
-  ui.joinOpen.addEventListener('click',e=>{e.stopPropagation();ui.join.classList.add('open');ui.joinOpen.hidden=true;setTimeout(()=>ui.email.focus(),30)});
+  ui.joinOpen.addEventListener('click',e=>{e.stopPropagation();track('tips-open');ui.join.classList.add('open');ui.joinOpen.hidden=true;setTimeout(()=>ui.email.focus(),30)});
   try{if(localStorage.getItem('chungusRush2.joined'))joined()}catch{}
   ui.join.addEventListener('submit',async e=>{
     e.preventDefault();e.stopPropagation();
@@ -1739,7 +1742,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       const res=await fetch(JOIN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,score:race?race.yards:0})});
       if(!res.ok)throw new Error(res.status);
       try{localStorage.setItem('chungusRush2.joined','1')}catch{}
-      joined();
+      joined();track('signup',{yards:race?race.yards:0});
     }catch{ui.joinMsg.textContent='COULD NOT SIGN UP. TRY AGAIN.'}
     ui.joinBtn.disabled=false;
   });
@@ -1771,7 +1774,12 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     race=null;beatBest=false;high=Math.max(record(),high);oldRecord=high;
     scoreboard(true);
   }
+  // Stats (Umami). Only counts on chungusrush.com; a few events per visit to stay in the free plan.
+  const track=(name,data)=>{try{window.umami&&window.umami.track(name,data)}catch{}};
+  let tracked={};
+  const once=(name,data)=>{if(!tracked[name]){tracked[name]=1;track(name,data)}};
   function play(){
+    once('play');
     activateAudio();
     reset();race=new Rush.Run(signal);BG.step=0;BG.next=0;
     race.scale=fieldScale;race.view=(width-heroX)/units+20;
