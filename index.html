@@ -78,16 +78,17 @@ button>*{pointer-events:none}
 .maker .xlogo{display:grid;place-items:center;width:2.6em;height:2.6em;background:#000;color:#fff;font-size:1.1em;box-shadow:0 0 0 2px #fff}
 .maker:hover{filter:brightness(1.08)}
 .maker:active{transform:translateY(calc(1.2 * var(--pixel)));box-shadow:inset 0 var(--pixel) #ff9a52,inset 0 calc(-1 * var(--pixel)) #a8400c,0 0 0 var(--pixel) var(--ink),0 calc(.4 * var(--pixel)) 0 var(--pixel) var(--ink)}
-#game:is([data-state="playing"],[data-state="paused"]) .maker{display:none}
+#game:is([data-state="playing"],[data-state="paused"],[data-state="over"]) .maker{display:none}
 #game:not([data-state="intro"]) .credit{display:none}
 .b7btn{padding:0;background:none;box-shadow:none}
 .b7btn img{width:118%;height:118%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 2px 0 var(--ink))}
-.b7box{align-items:center;gap:.7em;max-width:min(92vw,640px)}
+.b7box{align-items:center;gap:.7em;max-width:min(92vw,40em)}
+.b7box #joinBtn2{white-space:nowrap}
 .b7box .shophead{align-self:stretch;margin-bottom:-2.6em}
 .b7box .b7logo{height:90px;width:96px;max-width:none;flex:none;align-self:center;image-rendering:pixelated}
 @media(min-height:640px){.b7box .b7logo{height:180px;width:192px}}
 .b7fine{color:#7f8fbf;font-size:.75em}
-.b7pitch{color:#d7e3ff;line-height:1.6;font-size:.9em}
+.b7pitch{color:#d7e3ff;line-height:1.6;font-size:.9em;max-width:31em;text-wrap:balance}
 .b7pitch b{display:block;color:#ffdd4e;font-weight:normal;font-size:1.3em;margin-bottom:.3em}
 .shopbox{display:flex;flex-direction:column;align-items:stretch;gap:.8em;padding:1em 1.2em 1.3em;background:#0d1639f2;box-shadow:0 0 0 var(--pixel) var(--ink),0 0 0 calc(2 * var(--pixel)) #e8641b;font-size:clamp(12px,calc(1.5 * var(--u)),24px);letter-spacing:.06em;text-align:center}
 .shophead{display:flex;justify-content:space-between;align-items:center;gap:1.5em;color:#ffdd4e;font-size:1.2em;text-shadow:0 .14em 0 var(--ink)}
@@ -191,6 +192,47 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
 .join .row{display:flex;gap:.5em}
 .join input{font:600 1.05em/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;width:15em;padding:.5em .6em;border:0;background:#fff8de;color:#0d1639;box-shadow:0 0 0 var(--pixel) var(--ink);outline:none}
 .join input:focus{box-shadow:0 0 0 var(--pixel) #e8641b}
+
+/* End screen: score first, one big button, one challenge, one offer. */
+#game[data-state="over"] h1{display:none}
+#game[data-state="over"] .center{top:max(13%,calc(56px + 6%))}
+#game[data-state="over"] .result.score{font-size:clamp(17px,calc(2.3 * var(--u)),46px)}
+#game[data-state="over"] .endcard{display:contents}
+#game[data-state="over"] .oldshare{display:none}
+#game[data-state="over"] .result{order:1;margin-top:0}
+#game[data-state="over"] .alltime{order:2}
+#game[data-state="over"] .alltime:not(.hot){display:none}
+#game[data-state="over"] .tip{order:3;margin-top:1vh;color:var(--gold);font-size:clamp(10px,calc(1.15 * var(--u)),20px);letter-spacing:.06em;text-shadow:0 .14em 0 var(--ink)}
+#game[data-state="over"] #start{order:4}
+#game[data-state="over"] #challenge{order:5}
+#game[data-state="over"].brag #challenge{order:4}
+#game[data-state="over"].brag #start{order:5}
+#game[data-state="over"] .offer,#game[data-state="over"] .join{order:6}
+#game[data-state="over"] .join{margin-top:1.4vh;padding:.7em 1em .8em;background:#0d1639f2;box-shadow:0 0 0 var(--pixel) var(--ink);font-size:clamp(10px,calc(1.2 * var(--u)),20px);letter-spacing:.06em;pointer-events:auto}
+#game[data-state="over"] .join:not(.open){display:none}
+#challenge{display:none}
+#game[data-state="over"] #challenge{display:inline-flex}
+.chal .inside svg{width:.8em;fill:currentColor}
+.chal .inside>span{display:flex;flex-direction:column;align-items:center}
+.chal small{font-size:.5em;color:#ffe2c8;margin-top:.25em}
+.chal small:empty{display:none}
+.primary.small{font-size:clamp(12px,calc(1.15 * var(--u)),24px);margin-top:1.4vh;text-shadow:0 .12em 0 var(--ink)}
+.primary.small .inside{background:#22376c;box-shadow:inset 0 var(--edge) #485d95,inset 0 calc(-1 * var(--edge)) #152150;padding:.7em 1.3em .75em}
+.primary.small svg{filter:none}
+.result.score{display:flex;flex-direction:column;align-items:center;padding:.35em 1.4em .55em;box-shadow:0 0 0 var(--pixel) var(--ink),0 0 0 calc(2.4 * var(--pixel)) #e8641b}
+.score .head{font-size:.55em;color:var(--gold)}
+.score .big{font-size:2.6em;line-height:1.05;color:#fff7e6}
+.score .lab{font-size:.5em;color:var(--gold)}
+.score .sub{font-size:.45em;color:#c9d6ff;margin-top:.45em}
+.score .badge{font-size:.45em;background:var(--gold);color:var(--ink);text-shadow:none;padding:.3em .7em;margin:.1em 0 .4em;box-shadow:0 0 0 calc(.6 * var(--pixel)) var(--ink)}
+.offer{display:none;align-items:center;gap:.9em;margin-top:2vh;font:inherit;letter-spacing:.06em;color:#fff7e6;background:#0d1639f2;border:0;padding:.55em 1em .55em .6em;text-align:left;cursor:pointer;pointer-events:auto;font-size:clamp(10px,calc(1.15 * var(--u)),20px);box-shadow:0 0 0 var(--pixel) var(--ink),0 0 0 calc(2 * var(--pixel)) var(--gold)}
+#game[data-state="over"] .offer:not([hidden]){display:flex}
+.offer:hover{filter:brightness(1.12)}
+.offerIcon img,.offerIcon svg{display:block;width:3em;height:auto;image-rendering:pixelated}
+.offerIcon svg{background:#22376c;padding:.45em;width:2.6em;fill:#fff7e6}
+.offerText b{display:block;font-weight:normal;color:var(--gold);font-size:1.1em}
+.offerText small{display:block;color:#9fb0dd;font-size:.75em;margin-top:.3em}
+.offer .go{color:var(--gold);font-size:1.4em;margin-left:.3em}
 /* iPhone Safari zooms into any text box under 16px and never zooms back out. */
 @media(pointer:coarse){.join input{font-size:16px;width:13em}}
 .join small{color:#ffdd4e;min-height:1em}
@@ -272,7 +314,7 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
       <div class="shopbox b7box" role="dialog" aria-label="Bears By 7 tips">
         <div class="shophead"><span></span><button class="chip" id="b7Close" type="button" aria-label="Close">X</button></div>
         <img class="b7logo" src="data:image/png;base64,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" alt="Bears By 7">
-        <div class="b7pitch"><b>WANT TO BEAT YOUR SCORE?</b>BEARS BY 7 IS THE FREE NEWSLETTER FOR<br>CHICAGO BEARS FANS. NEWS. TAKES. GAMES.<br>JOIN AND WE WILL SEND YOU OUR BEST<br>CHUNGUS RUSH TIPS FIRST.</div>
+        <div class="b7pitch"><b>WANT TO BEAT YOUR SCORE?</b>BEARS BY 7 IS THE FREE NEWSLETTER FOR CHICAGO BEARS FANS. NEWS. TAKES. GAMES. JOIN AND WE WILL SEND YOU OUR BEST CHUNGUS RUSH TIPS FIRST.</div>
         <form class="join open" id="join2" novalidate>
           <div class="row"><input id="email2" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required aria-label="Email"><button class="chip hot" type="submit" id="joinBtn2">GET THE TIPS</button></div>
           <small id="joinMsg2"></small>
@@ -287,12 +329,14 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
       <div class="alltime" id="allTime" hidden></div>
       <div class="endcard" id="endcard">
         <div class="tip" id="tip"></div>
-        <div class="cta">
+        <button class="primary small chal" id="challenge" type="button"><span class="inside"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M5 0h2v1h1v1h1v1H7v6H5V3H3V2h1V1h1zM0 5h4v2H2v5h8V7H8V5h4v9H0z"/></svg><span><span id="chalText">CHALLENGE A FRIEND</span><small id="chalSub"></small></span></span></button>
+        <button class="offer" id="offer" type="button"><span class="offerIcon" id="offerIcon"></span><span class="offerText"><b id="offerHead"></b><small id="offerSub"></small></span><span class="go">&gt;</span></button>
+        <div class="cta oldshare">
           <a class="chip hot big" id="shareX" target="_blank" rel="noopener">SHARE ON X</a>
           <a class="chip hot big" id="shareText">TEXT A FRIEND</a>
           <button class="chip" id="share" type="button">MORE</button>
         </div>
-        <div class="cta">
+        <div class="cta oldshare">
           <button class="chip" id="joinOpen" type="button">GET TIPS TO BEAT YOUR SCORE</button>
         </div>
         <form class="join" id="join" novalidate>
@@ -300,7 +344,7 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
           <div class="row"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required><button class="chip hot" type="submit" id="joinBtn">JOIN</button></div>
           <small id="joinMsg"></small>
         </form>
-        <div class="shop">
+        <div class="shop oldshare">
           <a class="chip" id="shirt" target="_blank" rel="noopener sponsored">CHUNGUS TEE / BREAKINGT</a>
           <a class="chip" id="jersey" target="_blank" rel="noopener sponsored">CHUNGUS JERSEYS / FANATICS</a>
         </div>
@@ -1089,7 +1133,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   const root=get('game'), sky=get('park'), world=get('field');
   const skyCtx=sky.getContext('2d',{alpha:false}), ctx=world.getContext('2d');
   const ui={};
-  for(const key of ['menu','logo','titleText','verb','start','pause','home','sound','expand','score','best','broken','pips','help','speed','rate','result','notice','endcard','tip','allTime','tds','shop','shopMenu','shopClose','shirt2','jersey2','share','shareX','shareText','joinOpen','join','email','joinBtn','joinMsg','shirt','jersey','zoomTest','homeTip','b7','b7Menu','b7Close','join2','email2','joinBtn2','joinMsg2'])ui[key]=get(key);
+  for(const key of ['menu','logo','titleText','verb','start','pause','home','sound','expand','score','best','broken','pips','help','speed','rate','result','notice','endcard','tip','allTime','tds','shop','shopMenu','shopClose','shirt2','jersey2','share','shareX','shareText','joinOpen','join','email','joinBtn','joinMsg','shirt','jersey','zoomTest','homeTip','challenge','chalSub','offer','offerIcon','offerHead','offerSub','b7','b7Menu','b7Close','join2','email2','joinBtn2','joinMsg2'])ui[key]=get(key);
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let reduced=media.matches;
   media.addEventListener?.('change', e=>reduced=e.matches);
@@ -1506,9 +1550,9 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     ctx.beginPath();ctx.ellipse(x,y,Math.max(0,rad-14*units),Math.max(0,rad-14*units)*.32,0,-Math.PI/2,Math.PI/2);ctx.stroke();
     ctx.restore();
   }
-  function shadow(x,y,w){
+  function shadow(x,y,w,a=.45){
     const d=Math.max(1,round(w/25));
-    ctx.fillStyle='rgba(8,41,46,.45)';
+    ctx.fillStyle='rgba(8,41,46,'+a+')';
     ctx.fillRect(round(x-w*.39),y-d,w*.78,d);
     ctx.fillRect(round(x-w/2),y,w,d);
     ctx.fillRect(round(x-w*.4),y+d,w*.8,d);
@@ -1521,6 +1565,10 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     ctx.drawImage(pic,-round(w)/2,-round(h),round(w),round(h));
     ctx.restore();
   }
+  // Players are drawn bigger than their hitboxes so they stand out against the stadium.
+  // Each one grows away from its leading edge, so the moment of contact looks the same.
+  const LOOK=1.3;
+  function grownAt(ax,fn){ctx.save();ctx.translate(ax,ground);ctx.scale(LOOK,LOOK);ctx.translate(-ax,-ground);fn();ctx.restore()}
   // Pixel carrot and a No. 58 helmet badge, drawn with plain rectangles.
   function carrotIcon(x,y,s){
     const r=(c,a,b,w,h)=>{ctx.fillStyle=c;ctx.fillRect(round(x+a*s),round(y+b*s),Math.ceil(w*s),Math.ceil(h*s))};
@@ -1553,6 +1601,22 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     }
   }
   function defender(o){
+    let ax;
+    if(o.trucked){const t=race.time-o.hitTime;if(t>1.2)return;ax=heroX+(o.hitGap+(o.mega?520:230)*t-(race.distance-o.hitDist)/race.scale)*units}
+    else{
+      const x=heroX+race.gap(o)*units;ax=x;
+    if(zoomed&&!o.passed&&x>width+20*units&&x<width*1.75){
+        // Off-screen warning on zoomed phones: an arrow in team colors at the right edge.
+        const a=clamp((width*1.75-x)/(width*.5),0,1),cy=round(ground-34*units),sz=round(13*units);
+        ctx.save();ctx.globalAlpha=a;ctx.fillStyle=['#3fae5a','#9a63e6','#3d9be9'][o.kind];
+        ctx.strokeStyle='#0d1639';ctx.lineWidth=3;ctx.beginPath();
+        ctx.moveTo(width-6,cy);ctx.lineTo(width-6-sz,cy-sz);ctx.lineTo(width-6-sz,cy+sz);ctx.closePath();
+        ctx.stroke();ctx.fill();ctx.restore();
+      }
+    }
+    grownAt(ax-30*units,()=>defenderDraw(o));
+  }
+  function defenderDraw(o){
     if(o.trucked){
       const t=race.time-o.hitTime;
       if(t>1.2)return;
@@ -1567,16 +1631,8 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       return;
     }
     const x=heroX+race.gap(o)*units;
-    if(zoomed&&!o.passed&&x>width+20*units&&x<width*1.75){
-      // Off-screen warning on zoomed phones: an arrow in team colors at the right edge.
-      const a=clamp((width*1.75-x)/(width*.5),0,1),cy=round(ground-34*units),sz=round(13*units);
-      ctx.save();ctx.globalAlpha=a;ctx.fillStyle=['#3fae5a','#9a63e6','#3d9be9'][o.kind];
-      ctx.strokeStyle='#0d1639';ctx.lineWidth=3;ctx.beginPath();
-      ctx.moveTo(width-6,cy);ctx.lineTo(width-6-sz,cy-sz);ctx.lineTo(width-6-sz,cy+sz);ctx.closePath();
-      ctx.stroke();ctx.fill();ctx.restore();
-    }
     if(x>width+49*units||x< -49*units)return;
-    if(o.n>=0&&o.n<3&&!o.passed&&!reduced){
+    if(o.n>=0&&o.n<3&&!o.passed&&!reduced&&state!=='over'){
       const tip=['WAIT FOR IT','HURDLE THE DIVE','FAST! GO EARLY'][o.n];
       ctx.save();ctx.textAlign='center';ctx.font=round(11*Math.max(.84,units))+'px Rush,monospace';
       ctx.lineWidth=3;ctx.strokeStyle='#0d1639';ctx.strokeText(tip,round(x),round(ground-70*units));
@@ -1595,7 +1651,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     const step=o.cycle<0?1:o.cycle%4;
     const lift=o.lift*units;
     const h=spec.height*units;
-    shadow(x,ground,(running?47:o.kind===2?59-o.lift:45)*units);
+    shadow(x,ground,(running?47:o.kind===2?59-o.lift:45)*units,.7);
     if(!reduced&&o.finishing&&o.at-race.time<.26){
       // Short foreshortened speed lines follow the tackle, never the turf.
       for(let i=0;i<3;i++){
@@ -1669,7 +1725,8 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       const blink=t=>Math.floor(t/.075)%2?1.18:1;
       size*=grow>0?blink(grow):race.chungus<.7?blink(race.chungus):1.18;
     }
-    shadow(hx,ground,units*(54-y*.24));
+    {const pic=frames[frame];if(pic)hx-=size*units*pic.width/pic.height*(LOOK-1)/2}
+    shadow(hx,ground,units*(54-y*.24)*LOOK);
     if(race.chungus>0&&!race.over&&!(race.chungus<.7&&Math.floor(clock*14)%2)){
       const pulse=reduced?.5:.5+.5*Math.sin(clock*18);
       const fade=Math.min(1,race.chungus/.6);
@@ -1694,14 +1751,17 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
         ctx.fillRect(heroX-(37+23*p)*units,ground-(y+20+j*8)*units,(13-10*p)*units,1);
       }
     }
-    drawFrame(frame,hx,ground-y*units,size*units,angle);
-    if(race.carrot&&!race.over)carrotIcon(hx-30*units,ground-(y+70+(reduced?0:Math.sin(clock*5)*2))*units,Math.max(1,1.1*units));
+    drawFrame(frame,hx,ground-y*units,size*units*LOOK,angle);
+    if(race.carrot&&!race.over)carrotIcon(hx-30*units,ground-(y*LOOK+70*LOOK+(reduced?0:Math.sin(clock*5)*2))*units,Math.max(1,1.1*units));
   }
   function paint(){
     if(!scene)return;
     const offset=race?race.distance*width/640:0;
     scene(offset,reduced?0:clock);
     ctx.clearRect(0,0,width,height);
+    // During a run, dim the sky, skyline and crowd so the players stand out.
+    const fade=race&&!race.over?clamp(race.time/.5,0,1):0;
+    if(fade>0){ctx.fillStyle='rgba(7,12,38,'+(.46*fade).toFixed(3)+')';ctx.fillRect(0,0,width,edge)}
     ctx.save();
     if(camera)ctx.translate(Math.sin(camera*162)*camera*16,Math.cos(camera*196)*camera*10);
     pose();
@@ -1777,6 +1837,32 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     setTimeout(()=>ui.share.textContent='MORE',2600);
   }
   ui.share.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'more'});shareScore()});
+  // Challenge a Friend: phones get the share sheet with the score card, computers get an X post.
+  ui.challenge.addEventListener('click',e=>{
+    e.stopPropagation();e.currentTarget.blur();
+    const brag=root.classList.contains('brag');
+    if(matchMedia('(pointer:coarse)').matches&&navigator.share){track('share',{type:'challenge',brag});shareScore()}
+    else{track('share',{type:'challenge-x',brag});window.open('https://x.com/intent/post?text='+encodeURIComponent(bragText())+'&url='+encodeURIComponent(SITE)+'&via='+CREATOR,'_blank','noopener')}
+  });
+  // One offer per end screen: score tips until they sign up (gear every 4th run), then gear.
+  let endRuns=0,offerKind='';
+  const SHIRT_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h2v1h2V1h2v1h2v1h1v1h1v1h1v4h-3v6H3V9H0V5h1V4h1V3h1V2h2z"/></svg>';
+  function endOffer(){
+    endRuns++;
+    if(ui.join.classList.contains('done'))ui.join.classList.remove('open');
+    let joinedAlready=false;try{joinedAlready=!!localStorage.getItem('chungusRush2.joined')}catch{}
+    const open=ui.join.classList.contains('open')&&!ui.join.classList.contains('done');
+    ui.offer.hidden=open;
+    offerKind=!joinedAlready&&endRuns%4!==0?'tips':(endRuns%2?'tee':'jersey');
+    if(offerKind==='tips'){ui.offerIcon.innerHTML='<img src="data:image/png;base64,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" alt="">';ui.offerHead.textContent='GET FREE TIPS TO BEAT '+race.yards;ui.offerSub.textContent='FROM THE BEARS BY 7 NEWSLETTER'}
+    else if(offerKind==='tee'){ui.offerIcon.innerHTML=SHIRT_SVG;ui.offerHead.textContent='GET THE CHUNGUS TEE';ui.offerSub.textContent='BREAKINGT'}
+    else{ui.offerIcon.innerHTML=SHIRT_SVG;ui.offerHead.textContent='GET A CHUNGUS JERSEY';ui.offerSub.textContent='FANATICS'}
+  }
+  ui.offer.addEventListener('click',e=>{
+    e.stopPropagation();e.currentTarget.blur();
+    if(offerKind==='tips'){ui.offer.hidden=true;ui.joinOpen.click()}
+    else (offerKind==='tee'?ui.shirt:ui.jersey).click();
+  });
   // One-tap shares. These carry text and the link only; the live site's preview image shows on X.
   // All-time record, kept by the site's /api/record function. Hidden where that isn't available.
   let allTime=0,recordRun=null;
@@ -1855,12 +1941,27 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       const newBest=lost&&race.score>oldRecord;
       if(!intro){
         ui.result.classList.toggle('record',newBest);
-        ui.result.textContent=(newBest?'NEW BEST  ':'')+race.yards+' YDS / '+race.beaten+' BEAT'+(race.tds?' / '+race.tds+' TD':'');
-        if(!saved&&lost)ui.result.textContent+='  /  SESSION ONLY';
+        ui.result.classList.toggle('score',lost);
+        if(lost){
+          points=[]; // clear floating words so nothing sits behind the end screen
+          const n=(v,w)=>v+' '+w+(v===1?'':'S');
+          ui.result.innerHTML='<span class="head">TACKLED!</span>'+(newBest?'<span class="badge">NEW BEST!</span>':'')+
+            '<span class="big">'+race.yards+'</span><span class="lab">YARDS</span><span class="sub">'+race.beaten+' BEAT / '+n(race.tds,'TD')+(saved?'':' / SESSION ONLY')+'</span>';
+          // A real new best is worth bragging about: the challenge button takes the big spot.
+          const brag=newBest&&race.yards>=100;
+          root.classList.toggle('brag',brag);
+          ui.challenge.classList.toggle('small',!brag);ui.start.classList.toggle('small',brag);
+          ui.chalSub.textContent=brag?'TO BEAT '+race.yards:'';
+          endOffer();
+        }else{
+          root.classList.remove('brag');ui.start.classList.remove('small');
+          ui.result.textContent=race.yards+' YDS / '+race.beaten+' BEAT'+(race.tds?' / '+race.tds+' TD':'');
+        }
         if(lost&&newBest&&race.yards>=300)track('best',{yards:race.yards});
         if(lost)checkRecord();
         ui.tip.textContent=lost&&killer>=0?(killedInAir&&killer!==2?'GREEN BAY AND MINNESOTA ARE TOO TALL TO HURDLE.':TIPS[killer]):'';
       }
+      if(!lost){root.classList.remove('brag');ui.start.classList.remove('small')}
       ui.verb.textContent=intro?'START RUN':paused?'RESUME':'TRY AGAIN';
       ui.notice.textContent=title+(intro?' Rush. Press Space to play.':'. '+ui.result.textContent);
     }else ui.notice.textContent='Running. Jump over defenders.';
