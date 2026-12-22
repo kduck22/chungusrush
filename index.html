@@ -63,15 +63,20 @@ button>*{pointer-events:none}
 .utility svg{width:52%;height:52%;color:#fff7e6;filter:drop-shadow(0 2px 0 var(--ink))}
 #sound svg{width:61%}
 .alltime{margin-top:.7em;font-size:clamp(12px,calc(1.2 * var(--u)),24px);letter-spacing:.08em;color:#ffdd4e;text-shadow:.12em .14em 0 var(--ink)}
+/* World record: a small dark tag so it reads apart from the tips and the busy stadium. */
+.alltime:not(.hot){background:#0d1639e6;padding:.35em .8em .3em;box-shadow:0 0 0 var(--pixel) var(--ink)}
 .alltime.hot{color:#fff;background:#e8641b;padding:.35em .8em;box-shadow:0 0 0 var(--pixel) var(--ink);animation:pulse .6s steps(2) 6}
 #game[data-state="playing"] .alltime{display:none}
 @keyframes pulse{50%{filter:brightness(1.35)}}
-@media(max-height:500px){.alltime{margin-top:.4em;font-size:11px}#game[data-state="intro"] .alltime{display:none}}
+@media(max-height:500px){.alltime{margin-top:.4em;font-size:11px}#game[data-state="intro"] .alltime{margin:-.2em 0 .1em}}
 #shop svg{width:60%}
 .shopmenu{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#060b20a6}
 .shopmenu[hidden]{display:none}
 .credit{color:#ffdd4e;font-size:clamp(10px,calc(1.15 * var(--u)),18px);letter-spacing:.06em;text-shadow:0 .14em 0 var(--ink);margin:-.4em 0 .6em}
 .maker{position:absolute;right:max(2%,env(safe-area-inset-right));bottom:max(3.5%,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:.7em;padding:.45em .8em .5em;background:#e8641b;color:#ffe9d6;text-decoration:none;font-size:clamp(8px,calc(.72 * var(--u)),12px);letter-spacing:.06em;cursor:pointer;box-shadow:inset 0 var(--pixel) #ff9a52,inset 0 calc(-1 * var(--pixel)) #a8400c,0 0 0 var(--pixel) var(--ink),0 calc(1.6 * var(--pixel)) 0 var(--pixel) var(--ink);transition:transform .06s}
+.makers{position:absolute;right:max(2%,env(safe-area-inset-right));bottom:max(3.5%,env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;gap:calc(3 * var(--pixel));align-items:stretch;pointer-events:none}
+/* Stacked credits, Kacper on top, each about 10% shorter than the old single button. */
+.makers .maker{position:static;pointer-events:auto;font-size:clamp(7.2px,calc(.648 * var(--u)),10.8px)}
 .maker .mk{white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;gap:.2em;text-align:left}
 .maker b{font-weight:normal;color:#fff;font-size:1.1em;text-shadow:0 .12em 0 #7a2c06}
 .maker .mkf{color:#0d1639;font-size:.85em;white-space:nowrap}
@@ -201,7 +206,6 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
 #game[data-state="over"] .oldshare{display:none}
 #game[data-state="over"] .result{order:1;margin-top:0}
 #game[data-state="over"] .alltime{order:2}
-#game[data-state="over"] .alltime:not(.hot){display:none}
 #game[data-state="over"] .tip{order:3;margin-top:1vh;color:var(--gold);font-size:clamp(10px,calc(1.15 * var(--u)),20px);letter-spacing:.06em;text-shadow:0 .14em 0 var(--ink)}
 #game[data-state="over"] #start{order:4}
 #game[data-state="over"] #challenge{order:5}
@@ -228,6 +232,14 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
 .offer{display:none;align-items:center;gap:.9em;margin-top:2vh;font:inherit;letter-spacing:.06em;color:#fff7e6;background:#0d1639f2;border:0;padding:.55em 1em .55em .6em;text-align:left;cursor:pointer;pointer-events:auto;font-size:clamp(10px,calc(1.15 * var(--u)),20px);box-shadow:0 0 0 var(--pixel) var(--ink),0 0 0 calc(2 * var(--pixel)) var(--gold)}
 #game[data-state="over"] .offer:not([hidden]){display:flex}
 .offer:hover{filter:brightness(1.12)}
+a.offer{text-decoration:none}
+.offer.gear{cursor:default;gap:.6em;padding:.5em}
+.offer.gear:hover{filter:none}
+.gearbtn{display:flex;align-items:center;gap:.6em;background:#e8641b;color:#fff7e6;text-decoration:none;padding:.5em .9em .55em;box-shadow:0 0 0 var(--pixel) var(--ink);text-shadow:0 .12em 0 #7a2c06}
+.gearbtn:hover{filter:brightness(1.1)}
+.gearbtn svg{width:1.7em;fill:currentColor;flex:none}
+.gearbtn small{display:block;font-size:.72em;color:#0d1639;text-shadow:none;margin-top:.3em}
+.offerIcon svg.color{fill:none}
 .offerIcon img,.offerIcon svg{display:block;width:3em;height:auto;image-rendering:pixelated}
 .offerIcon svg{background:#22376c;padding:.45em;width:2.6em;fill:#fff7e6}
 .offerText b{display:block;font-weight:normal;color:var(--gold);font-size:1.1em}
@@ -264,7 +276,9 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
 #rotate{display:none;position:fixed;inset:0;z-index:20;background:#142154;flex-direction:column;align-items:center;justify-content:center;gap:4vh;text-align:center;padding:8vw;letter-spacing:.06em;text-shadow:0 .14em 0 var(--ink)}
 #rotate b{font-weight:normal;font-size:clamp(20px,6.4vw,34px);line-height:1.35;color:#fff9e9}
 #rotate small{font-size:clamp(12px,3.4vw,16px);line-height:1.5;color:#d7e3ff}
-#rotate svg{width:28vw;max-width:150px;fill:#ffdc66;animation:tilt 2.4s ease-in-out infinite}
+#rotateLogo{width:min(78vw,380px);height:auto;filter:drop-shadow(0 .6vh 0 #4c265140)}
+#rotate .rotcredit{color:#ffdd4e;font-size:clamp(11px,3.2vw,15px);margin-top:-2.4vh}
+#rotate svg{width:20vw;max-width:110px;fill:#ffdc66;animation:tilt 2.4s ease-in-out infinite}
 @keyframes tilt{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @media(orientation:portrait) and (pointer:coarse),(orientation:portrait) and (max-width:560px){#rotate{display:flex}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -331,6 +345,8 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
         <div class="tip" id="tip"></div>
         <button class="primary small chal" id="challenge" type="button"><span class="inside"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M5 0h2v1h1v1h1v1H7v6H5V3H3V2h1V1h1zM0 5h4v2H2v5h8V7H8V5h4v9H0z"/></svg><span><span id="chalText">CHALLENGE A FRIEND</span><small id="chalSub"></small></span></span></button>
         <button class="offer" id="offer" type="button"><span class="offerIcon" id="offerIcon"></span><span class="offerText"><b id="offerHead"></b><small id="offerSub"></small></span><span class="go">&gt;</span></button>
+        <a class="offer" id="offerLink" target="_blank" rel="noopener" hidden><span class="offerIcon" id="linkIcon"></span><span class="offerText"><b id="linkHead"></b><small id="linkSub"></small></span><span class="go">&gt;</span></a>
+        <div class="offer gear" id="offerGear" hidden><a class="gearbtn" id="gearTee" target="_blank" rel="noopener sponsored"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h2v1h2V1h2v1h2v1h1v1h1v1h1v4h-3v6H3V9H0V5h1V4h1V3h1V2h2z"/></svg><span>CHUNGUS TEE<small>BREAKINGT</small></span></a><a class="gearbtn" id="gearJersey" target="_blank" rel="noopener sponsored"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h2v1h2V1h2v1h2v1h1v1h1v1h1v4h-3v6H3V9H0V5h1V4h1V3h1V2h2z"/></svg><span>CHUNGUS JERSEY<small>FANATICS</small></span></a></div>
         <div class="cta oldshare">
           <a class="chip hot big" id="shareX" target="_blank" rel="noopener">SHARE ON X</a>
           <a class="chip hot big" id="shareText">TEXT A FRIEND</a>
@@ -364,7 +380,10 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
     </div>
     <div id="speed" hidden><span class="streaks"><i></i><i></i><i></i></span><span id="rate">OWN 25</span><span class="pips" id="pips"><b></b><b></b><b></b><b></b><b></b></span></div>
     <div class="hometip" id="homeTip" hidden><button id="homeTipClose" aria-label="Close">X</button><b>PLAY FULL SCREEN</b><span id="homeSteps">1. TAP <svg class="shareico" viewBox="0 0 12 14" aria-label="share icon"><path fill="currentColor" d="M5 0h2v1h1v1h1v1H7v6H5V3H3V2h1V1h1zM0 5h4v2H2v5h8V7H8V5h4v9H0z"/></svg> BY THE ADDRESS<br>2. ADD TO HOME SCREEN<br>3. PLAY FROM THE NEW ICON<br><span class="tipnote">IN THE X APP. OPEN IN SAFARI FIRST</span></span></div>
-    <a class="maker" id="credit" target="_blank" rel="noopener" aria-label="Created by Kacper Rajwa. Follow on X"><span class="mk"><span>CREATED BY</span><b>KACPER RAJWA</b><span class="mkf">FOLLOW ON X</span></span></a>
+    <div class="makers">
+      <a class="maker" id="credit" target="_blank" rel="noopener" aria-label="Created by Kacper Rajwa. Follow on X"><span class="mk"><span>CREATED BY</span><b>KACPER RAJWA</b><span class="mkf">FOLLOW ON X</span></span></a>
+      <a class="maker" id="producer" target="_blank" rel="noopener" aria-label="Produced by Kevin Kaduk. Follow on X"><span class="mk"><span>PRODUCED BY</span><b>KEVIN KADUK</b><span class="mkf">FOLLOW ON X</span></span></a>
+    </div>
     <div class="pads" aria-hidden="true"><span>HURDLE</span><span>TRUCK</span></div>
     <div class="guides" id="help">
       <span class="desktop"><kbd>SPACE</kbd> TRUCK</span>
@@ -372,7 +391,7 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
       <span class="desktop"><kbd>P</kbd> PAUSE</span>
       <span class="touch"><span><kbd>LEFT</kbd> HURDLE</span><span><kbd>RIGHT</kbd> TRUCK</span></span>
     </div>
-    <div id="rotate" role="alert"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2 0h8v1h1v1h1v14h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1Zm0 3v11h8V3Zm3 12v1h2v-1Z" fill-rule="evenodd"/></svg><b>TURN YOUR PHONE<br>SIDEWAYS TO PLAY</b><small>STUCK UPRIGHT.<br>TURN OFF ROTATION LOCK.</small></div>
+    <div id="rotate" role="alert"><canvas id="rotateLogo" aria-label="Chungus Rush"></canvas><span class="rotcredit">A BEARS BY 7 NEWSLETTER GAME</span><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2 0h8v1h1v1h1v14h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1Zm0 3v11h8V3Zm3 12v1h2v-1Z" fill-rule="evenodd"/></svg><b>TURN YOUR PHONE<br>SIDEWAYS TO PLAY</b><small>STUCK UPRIGHT.<br>TURN OFF ROTATION LOCK.</small></div>
     <div id="notice" role="status" class="sr"></div>
     <p class="sr" id="instructions">Truck the standing defenders and hurdle the ones who dive. Press Space or D, or tap the right half of the screen, to lower your shoulder just before contact. Press the up arrow or W, or tap the left half, to hurdle. Timing gets tighter as you speed up. Perfectly timed hits fill the Chungus meter. Hurdle to grab floating carrots, which save you from one tackle, and No. 58 helmets, which send a lead blocker to flatten the next three defenders. Press P to pause, M to mute, and F to toggle full screen. Your best score is stored in this browser.</p>
   </main>
@@ -1844,32 +1863,44 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     if(matchMedia('(pointer:coarse)').matches&&navigator.share){track('share',{type:'challenge',brag});shareScore()}
     else{track('share',{type:'challenge-x',brag});window.open('https://x.com/intent/post?text='+encodeURIComponent(shareMsg()),'_blank','noopener')}
   });
-  // One offer per end screen: score tips until they sign up (gear every 4th run), then gear.
+  // One offer per end screen. The first five games always offer the tips signup. After that
+  // the card rotates: tips, both gear buttons, The Daily Bear, YouTube. Tips drop out once they join.
   let endRuns=0,offerKind='';
-  const SHIRT_SVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h2v1h2V1h2v1h2v1h1v1h1v1h1v4h-3v6H3V9H0V5h1V4h1V3h1V2h2z"/></svg>';
+  const DAILY_BEAR='https://www.bearsby7.com/dailybear?utm_source=chungusrush&utm_medium=game&utm_campaign=endscreen';
+  const YOUTUBE='https://www.youtube.com/@BearsBy7';
+  const PUZZLE_SVG='<svg class="color" viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffdd4e" d="M1 1h4v4H1zm5 5h4v4H6zm5 5h4v4h-4z"/><path fill="#fff7e6" d="M6 1h4v4H6zm5 0h4v4h-4zM1 6h4v4H1zm10 0h4v4h-4zM1 11h4v4H1zm5 0h4v4H6z"/></svg>';
+  const YOUTUBE_SVG='<svg class="color" viewBox="0 0 16 16" aria-hidden="true"><path fill="#ff2a2a" d="M2 3h12v1h1v8h-1v1H2v-1H1V4h1z"/><path fill="#fff" d="M6 5h1v1h1v1h1v1h1v1H9v1H8v1H7v1H6z"/></svg>';
+  get('gearTee').href=LINKS.shirt;get('gearJersey').href=LINKS.jersey;
+  get('gearTee').addEventListener('click',e=>{e.stopPropagation();track('gear',{item:'tee',from:'end'})});
+  get('gearJersey').addEventListener('click',e=>{e.stopPropagation();track('gear',{item:'jersey',from:'end'})});
+  get('offerLink').addEventListener('click',e=>{e.stopPropagation();track('offer',{kind:offerKind})});
   function endOffer(){
     endRuns++;
+    let plays=endRuns;try{plays=(+localStorage.getItem('chungusRush2.plays')||0)+1;localStorage.setItem('chungusRush2.plays',plays)}catch{}
     if(ui.join.classList.contains('done'))ui.join.classList.remove('open');
     let joinedAlready=false;try{joinedAlready=!!localStorage.getItem('chungusRush2.joined')}catch{}
     const open=ui.join.classList.contains('open')&&!ui.join.classList.contains('done');
-    ui.offer.hidden=open;
-    offerKind=joinedAlready?(endRuns%2?'tee':'jersey'):['tips','tee','jersey'][(endRuns-1)%3];
+    const ROT=joinedAlready?['gear','dailybear','youtube']:['tips','gear','dailybear','youtube'];
+    // Game 6 starts the rotation on gear, since they have just seen the tips five times.
+    if(!joinedAlready&&plays<=5)offerKind='tips';
+    else{const L=ROT.length,i=plays-6+(joinedAlready?0:1);offerKind=ROT[(i%L+L)%L]}
+    const link=offerKind==='dailybear'||offerKind==='youtube';
+    ui.offer.hidden=open||offerKind!=='tips';get('offerLink').hidden=open||!link;get('offerGear').hidden=open||offerKind!=='gear';
     if(offerKind==='tips'){ui.offerIcon.innerHTML='<img src="data:image/png;base64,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" alt="">';ui.offerHead.textContent='GET FREE TIPS TO BEAT '+race.yards;ui.offerSub.textContent='FROM THE BEARS BY 7 NEWSLETTER'}
-    else if(offerKind==='tee'){ui.offerIcon.innerHTML=SHIRT_SVG;ui.offerHead.textContent='GET THE CHUNGUS TEE';ui.offerSub.textContent='BREAKINGT'}
-    else{ui.offerIcon.innerHTML=SHIRT_SVG;ui.offerHead.textContent='GET A CHUNGUS JERSEY';ui.offerSub.textContent='FANATICS'}
+    else if(offerKind==='dailybear'){get('offerLink').href=DAILY_BEAR;get('linkIcon').innerHTML=PUZZLE_SVG;get('linkHead').textContent='PLAY THE DAILY BEAR PUZZLE';get('linkSub').textContent='A NEW BEARS PUZZLE EVERY DAY'}
+    else if(offerKind==='youtube'){get('offerLink').href=YOUTUBE;get('linkIcon').innerHTML=YOUTUBE_SVG;get('linkHead').textContent='SUBSCRIBE ON YOUTUBE';get('linkSub').textContent='BEARS BY 7 ON YOUTUBE'}
   }
   ui.offer.addEventListener('click',e=>{
     e.stopPropagation();e.currentTarget.blur();
     if(offerKind==='tips'){ui.offer.hidden=true;ui.joinOpen.click()}
-    else (offerKind==='tee'?ui.shirt:ui.jersey).click();
   });
   // One-tap shares. These carry text and the link only; the live site's preview image shows on X.
-  // All-time record, kept by the site's /api/record function. Hidden where that isn't available.
+  // World record (best run by anyone), kept by the site's /api/record function. Hidden where that isn't available.
   let allTime=0,recordRun=null;
   function showRecord(isNew){
     ui.allTime.hidden=!allTime;
     ui.allTime.classList.toggle('hot',!!isNew);
-    ui.allTime.textContent=(isNew?'NEW ALL-TIME RECORD  ':'ALL-TIME RECORD  ')+allTime+' YDS';
+    ui.allTime.textContent=(isNew?'NEW WORLD RECORD!  ':'WORLD RECORD  ')+allTime+' YDS';
   }
   fetch('/api/record').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.yards>0){allTime=d.yards;showRecord(false)}}).catch(()=>{});
   function checkRecord(){
@@ -1891,6 +1922,9 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   const CREATOR='Kacper_Rajwa07';
   get('credit').href='https://x.com/'+CREATOR;
   get('credit').addEventListener('click',e=>{e.stopPropagation();track('creator-follow')});
+  // Kevin produced the finished game: the lower-left button links to his X profile.
+  get('producer').href='https://x.com/KevinKaduk';
+  get('producer').addEventListener('click',e=>{e.stopPropagation();track('producer-follow')});
   ui.shareX.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'x'});ui.shareX.href='https://x.com/intent/post?text='+encodeURIComponent(shareMsg())});
   ui.shareText.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'text'});ui.shareText.href='sms:?&body='+encodeURIComponent(shareMsg())});
   // Computers can't send texts, so Text a Friend only shows on touch phones.
@@ -2076,7 +2110,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     e.stopPropagation();e.currentTarget.blur();fn();
   });
   root.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button,a,input,form')||e.button!==0||!e.isPrimary)return; // taps in the email box never restart a run
+    if(e.target.closest('button,a,input,form,.offer')||e.button!==0||!e.isPrimary)return; // taps in the email box never restart a run
     if(!ui.homeTip.hidden){if(!e.target.closest('.hometip'))ui.homeTip.hidden=true;return}
     e.preventDefault();
     if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();
@@ -2141,6 +2175,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fitMenu)).observe(ui.menu);
   window.addEventListener('resize',()=>requestAnimationFrame(fitMenu));
   soundButton();scoreboard(true);menu('intro');resize();fitMenu();
+  drawTitle(get('rotateLogo')); // the turn-your-phone screen shows the game's logo too
   Promise.all([...loaded,document.fonts.ready]).then(()=>{
     isReady=true;resize();requestAnimationFrame(tick);
   },()=>{ui.verb.textContent='RELOAD GAME';ui.start.addEventListener('click',()=>location.reload())});
