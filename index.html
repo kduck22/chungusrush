@@ -397,7 +397,7 @@ a.offer{text-decoration:none}
       <span class="desktop"><kbd>P</kbd> PAUSE</span>
       <span class="touch"><span><kbd>LEFT</kbd> HURDLE</span><span><kbd>RIGHT</kbd> TRUCK</span></span>
     </div>
-    <div id="rotate" role="alert"><canvas id="rotateLogo" aria-label="Chungus Rush"></canvas><span class="rotcredit">A BEARS BY 7 NEWSLETTER GAME</span><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2 0h8v1h1v1h1v14h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1Zm0 3v11h8V3Zm3 12v1h2v-1Z" fill-rule="evenodd"/></svg><b>TURN YOUR PHONE<br>SIDEWAYS TO PLAY</b><small>STUCK UPRIGHT.<br>TURN OFF ROTATION LOCK.</small><div class="appmsg"><b>OPEN IN <span id="appBrowser">SAFARI</span><br>TO PLAY</b><small><span id="appName">THIS APP</span> KEEPS YOUR PHONE UPRIGHT AND THIS GAME NEEDS IT SIDEWAYS.</small><small id="appHow"></small><button class="primary" id="copyLink" type="button"><span class="inside">COPY LINK</span></button><small id="copyMsg">THEN PASTE IT INTO <span id="appBrowser2">SAFARI</span></small></div></div>
+    <div id="rotate" role="alert"><canvas id="rotateLogo" aria-label="Chungus Rush"></canvas><span class="rotcredit">A BEARS BY 7 NEWSLETTER GAME</span><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M2 0h8v1h1v1h1v14h-1v1h-1v1H2v-1H1v-1H0V2h1V1h1Zm0 3v11h8V3Zm3 12v1h2v-1Z" fill-rule="evenodd"/></svg><b>TURN YOUR PHONE<br>SIDEWAYS TO PLAY</b><small>STUCK UPRIGHT.<br>TURN OFF ROTATION LOCK.</small><div class="appmsg"><b>OPEN IN YOUR<br>BROWSER TO PLAY</b><small><span id="appName">THIS APP</span> KEEPS YOUR PHONE UPRIGHT AND THIS GAME NEEDS IT SIDEWAYS.</small><small id="appHow"></small><button class="primary" id="copyLink" type="button"><span class="inside">COPY LINK</span></button><small id="copyMsg">THEN PASTE IT INTO YOUR BROWSER</small></div></div>
     <div id="notice" role="status" class="sr"></div>
     <p class="sr" id="instructions">Truck the standing defenders and hurdle the ones who dive. Press Space or D, or tap the right half of the screen, to lower your shoulder just before contact. Press the up arrow or W, or tap the left half, to hurdle. Timing gets tighter as you speed up. Perfectly timed hits fill the Chungus meter. Hurdle to grab floating carrots, which save you from one tackle, and No. 58 helmets, which send a lead blocker to flatten the next three defenders. Press P to pause, M to mute, and F to toggle full screen. Your best score is stored in this browser.</p>
   </main>
@@ -2191,9 +2191,8 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     const ua=navigator.userAgent,iOS=/iPhone|iPad|iPod/.test(ua);
     const app=/Instagram/.test(ua)?'INSTAGRAM':/FBAN|FBAV|FB_IAB|FBIOS/.test(ua)?'FACEBOOK':/Twitter|TwitterAndroid/.test(ua)?'X':/Reddit/i.test(ua)?'REDDIT':'';
     if(!app&&!(iOS&&!/Safari\//.test(ua)&&!navigator.standalone))return;
-    const browser=iOS?'SAFARI':'YOUR BROWSER',rot=get('rotate');
+    const browser='YOUR BROWSER',rot=get('rotate');
     rot.classList.add('app');
-    get('appBrowser').textContent=get('appBrowser2').textContent=browser;
     if(app)get('appName').textContent=app;
     get('appHow').innerHTML=app==='X'&&iOS?'TAP THE <b>SAFARI ICON</b> IN THE CORNER<br>OR COPY THE LINK BELOW.'
       :'TAP THE <b>...</b> MENU AND OPEN IT<br>IN <b>'+browser+'</b> OR COPY THE LINK.';
