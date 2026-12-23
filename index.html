@@ -193,7 +193,7 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
 .join.open,.join.done{display:flex}
 .chip.big{font-size:1.35em;padding:.6em 1.3em}
 .cta{align-items:center}
-.join label{color:#d7e3ff}
+.join label{color:#d7e3ff;text-align:center}.join label b{display:block;font-weight:normal;color:#ffdd4e;font-size:1.3em;margin-bottom:.25em}
 .join .row{display:flex;gap:.5em}
 .join input{font:600 1.05em/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;width:15em;padding:.5em .6em;border:0;background:#fff8de;color:#0d1639;box-shadow:0 0 0 var(--pixel) var(--ink);outline:none}
 .join input:focus{box-shadow:0 0 0 var(--pixel) #e8641b}
@@ -362,7 +362,7 @@ a.offer{text-decoration:none}
           <button class="chip" id="joinOpen" type="button">GET TIPS TO BEAT YOUR SCORE</button>
         </div>
         <form class="join" id="join" novalidate>
-          <label for="email">SCORE TIPS + THE BEARS BY 7 NEWSLETTER. FREE.</label>
+          <label for="email" id="joinLabel">SCORE TIPS + THE BEARS BY 7 NEWSLETTER. FREE.</label>
           <div class="row"><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required><button class="chip hot" type="submit" id="joinBtn">JOIN</button></div>
           <small id="joinMsg"></small>
         </form>
@@ -1158,7 +1158,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   const root=get('game'), sky=get('park'), world=get('field');
   const skyCtx=sky.getContext('2d',{alpha:false}), ctx=world.getContext('2d');
   const ui={};
-  for(const key of ['menu','logo','titleText','verb','start','pause','home','sound','expand','score','best','broken','pips','help','speed','rate','result','notice','endcard','tip','allTime','tds','shop','shopMenu','shopClose','shirt2','jersey2','share','shareX','shareText','joinOpen','join','email','joinBtn','joinMsg','shirt','jersey','zoomTest','homeTip','challenge','chalSub','offer','offerIcon','offerHead','offerSub','b7','b7Menu','b7Close','join2','email2','joinBtn2','joinMsg2'])ui[key]=get(key);
+  for(const key of ['menu','logo','titleText','verb','start','pause','home','sound','expand','score','best','broken','pips','help','speed','rate','result','notice','endcard','tip','allTime','tds','shop','shopMenu','shopClose','shirt2','jersey2','share','shareX','shareText','joinOpen','join','joinLabel','email','joinBtn','joinMsg','shirt','jersey','zoomTest','homeTip','challenge','chalSub','offer','offerIcon','offerHead','offerSub','b7','b7Menu','b7Close','join2','email2','joinBtn2','joinMsg2'])ui[key]=get(key);
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let reduced=media.matches;
   media.addEventListener?.('change', e=>reduced=e.matches);
@@ -1883,15 +1883,18 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   function endOffer(){
     endRuns++;
     let plays=endRuns;try{plays=(+localStorage.getItem('chungusRush2.plays')||0)+1;localStorage.setItem('chungusRush2.plays',plays)}catch{}
-    if(ui.join.classList.contains('done'))ui.join.classList.remove('open');
-    let joinedAlready=false;try{joinedAlready=!!localStorage.getItem('chungusRush2.joined')}catch{}
-    const open=ui.join.classList.contains('open')&&!ui.join.classList.contains('done');
+    const done=ui.join.classList.contains('done');
+    let joinedAlready=done;try{joinedAlready=joinedAlready||!!localStorage.getItem('chungusRush2.joined')}catch{}
     const ROT=joinedAlready?['gear','dailybear','youtube']:['tips','gear','dailybear','youtube'];
     // Game 6 starts the rotation on gear, since they have just seen the tips five times.
     if(!joinedAlready&&plays<=5)offerKind='tips';
     else{const L=ROT.length,i=plays-6+(joinedAlready?0:1);offerKind=ROT[(i%L+L)%L]}
     const link=offerKind==='dailybear'||offerKind==='youtube';
-    ui.offer.hidden=open||offerKind!=='tips';get('offerLink').hidden=open||!link;get('offerGear').hidden=open||offerKind!=='gear';
+    // Tips turn: the email box shows right away, no extra tap. Other turns: the link or gear card.
+    const showForm=offerKind==='tips'&&!done;
+    ui.join.classList.toggle('open',showForm);
+    if(showForm)ui.joinLabel.innerHTML='<b>GET FREE TIPS TO BEAT '+race.yards+'</b>FROM THE BEARS BY 7 NEWSLETTER';
+    ui.offer.hidden=true;get('offerLink').hidden=!link;get('offerGear').hidden=offerKind!=='gear';
     if(offerKind==='tips'){ui.offerIcon.innerHTML='<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABaCAYAAABHeVPzAAAHKklEQVR4nO2dPUhlRxSAj0u2ceMaMYUurG4kTRBSpDW1ICx2ipBmSWGxtWm3sN3UFhZhy8V0EghsvWktAg8hhclTiFsoqIvbCCbFY57nzTszc87MmTtz5X2wsN53Z+7c8z9z/wBGjBjRYh5/+d1/pceQwljpAXBxCbq7fg7ze9Nkm6uzg+rPr8oBUsLurp+L+miLUooOxmfVXL75fREOVzrs/WtTTCMH1RA0QE/YXNqiFNUD+BKi1Kq5nHZ2YXZxk7WvRCkAzSgmuqMSVn3a2R3aNru46dzORcNbAOIUE2xQQ5l3ebwPk3Orwf3GJ2YAAODTxw/RxxqfmElqbxNSSv/HkKAvj/fFBzdCi2lr9xHqx1ZQynil7XE7HAE43vIZ3ugKH6aji60l9qC++PmPgZOQtMV9AECwH3wsLIyU8XLbu44NEJYngKUATczgjRC1+st1LNyHRHH2sU1O4+YVUgHDiVEvJkqRhpKUcKcJVVxQSknyAMriuNbDtVZXyKF+D3lC7Hi1vJjCqwBT3vkqkNjEFeo31N/k3GqjidZu60JaEgc9QFJPN4FtjdKYHcPF1lLQC0wJbMuLUggmOQmnxFxJWUn9FuMFOcbL8QwXSQrwWV7IYlLaxiLNT1R+ce1rJm/GE7hkK0NzkrvSkXqWax7AIVsVFFORcMgV76nxuMYoqbxCJHtA7qpCEyphY8Hh8bjGdnm8r5r4q03CpWh6TNmSsEZbbliQrvngNlQIyV3WYh40diRFJudW+/9i2roo4ZHZqqCc03eA9HV7nydQZWion1iyekCsleYmNC7pmFPOU+QBKdqObctpJy11sff4+peMWToBM7AVkGLJOb0g17ia8lyWAmK1GyIlhudqm+tcXbSyCrpPVLEWJL2VJQe+C+g5GXlAYarwAEPuuQNFk7NeipEHFGakgMKMFFCYkQIKM1JAYaqqgv4++ketr68Wnqn1lROWAqQPNnApNfnxoXmunGcfRiGoMFWFoKmdH1T6KTGhi+XeeYBE+KVnwQBMD5A8xyWjtyycmgs0F/PynSuNOARpPj9VCyWLgeI5IPYCCGUIbQs/ABFlqLEW6hYO+6E8+6456jJfTNmHLVYz/PT6ajacqXoA93HSmkgJP762XMPIem+oUUiuG57wSTYRfmyB+56CnN+bhvGJcJ+q94ZSD06k3LpNkSth+izWHJNr1Wa/+b3eefvyXEQZOpj8XHGea/nysk8v+WJlUuMwiZ4S/KOFp3B9dAKPFp6Sx7k+Oum/y+jTxw9OJRSvgmLJeSE/JHjq/y58L5QCKHx7uhTNOQgWCmWdtvA5wvbhGnt0GUoRE+dT31SikXx95+cT/MOXb+FmZ2No+/XRydC2npKHPSraAzjCzlWS6tf+w4nWJXhK6A9fvgUAIJUB4J9stiYHaFY/rr5iFIsVQll+CLECariLzaARfjiWjy38Zmdj4G/zfxeh+UBQAeZJ7/JPzLsrk1jshzxs4RvrNoKmhH2zsxFl+Qbv9YDZxc2+4EOP3OckV/VjCCkVC94oxOAS/t1s2L/YSCrgcKUzUBlgJUgUId1fgkb4wWMLJV07wV5sLbEt35Ynph+Crs4OxqZ2eq8uMxZxuNLpzxBtJTQVkrD1a4afb3+8gsm5Veiun3vjPoYTboyHGcu3S9zeq8q6/W1DOeDq7GBsfm9QCQBAKgL/bcPNHV+v/eX9/c9fHnt/l0CFn/m9aeiuDy8p4MpG+mD2+MTMkMXfCX8Q7xv9sDcY8JoJduHZxc2gMGMwCtBY+cQKMOtWml5FLdq5BG/wVkExYSlGCTPPPie3v3uV556B5e1bANBTgkvwAILXVoaQesNpZxfW3jzndk+CFWCOrWX9AABrb57Du1cPohXgWqYOWT2GbWI9b+iO4RPB2d0uWWcXN+H96yfc7r3knPwtb9/2S8YQZh9cYtpWP7XTHZO8QTfp1cX44PZ6Ok7C3//0r7h/yvoB4jwAC3d5+xZ+ffEbAMCAh3LCHa7puUk2RNJLqKVhSaKIJsJP6PhmX1zJaQnekLQY50rSAD1FuOYOEkVohh+TfH28f/2kZzgvhktoatk69U3qKquhZu4AcCcwV7Vk/o4JSzFwV1FNvqLmL9pWj1H/QAE3LIW8wYSgJsJP3+ohbPXaH3VQvx4gCUsAzXkDFX64Vq8VbiiyXZDRDksx9/L4wo/L6nOGG4rGviEjDUt2CIqBCj/4ixtNhxuKRr8cJJk7aF4DWN6+LZZkQzT+6SbzpY6QIjQv6I9PzFRl9Zhi3xHTqpZ81JBkQxT/qlyuJY1akmyI4goACIcliTdgq68t3FAUHwBGEpYoJXCsvmS4oahiEDacsIS9wWX1tYUbiqoGg5GEpbZZPaa6AdlwwlLbrB5T7cAwnLkDQJ1JNkT1A8S4FNGWcEPRikHaUGEJoD1Wj2nVYDHYG9pm9feKGj63O6LF/A+viunXRZQdswAAAABJRU5ErkJggg==" alt="">';ui.offerHead.textContent='GET FREE TIPS TO BEAT '+race.yards;ui.offerSub.textContent='FROM THE BEARS BY 7 NEWSLETTER'}
     else if(offerKind==='dailybear'){get('offerLink').href=DAILY_BEAR;get('linkIcon').innerHTML=PUZZLE_SVG;get('linkHead').textContent='PLAY THE DAILY BEAR PUZZLE';get('linkSub').textContent='A NEW BEARS PUZZLE EVERY DAY'}
     else if(offerKind==='youtube'){get('offerLink').href=YOUTUBE;get('linkIcon').innerHTML=YOUTUBE_SVG;get('linkHead').textContent='SUBSCRIBE ON YOUTUBE';get('linkSub').textContent='BEARS BY 7 ON YOUTUBE'}
