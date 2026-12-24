@@ -1272,7 +1272,8 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     if(name==='sl'){tone(392,392,0,.1,.05,'square');tone(523,523,.1,.1,.05,'square');tone(659,659,.2,.1,.05,'square');tone(784,784,.3,.25,.05,'square')}
     if(name==='shock'){tone(70,28,0,.6,.16,'square');tone(160,40,0,.45,.08,'sawtooth');tone(1200,300,0,.3,.03,'triangle')}
     if(name==='pancake'){tone(85,35,0,.25,.12,'square');tone(140,60,0,.18,.06,'sawtooth')}
-    if(name==='shake'){tone(220,660,0,.18,.05,'square');tone(660,330,.16,.2,.04,'triangle')}
+    // Carrot knocked away by a tackle: a quick falling power-down run.
+    if(name==='shake'){[880,698,554,440,330].forEach((n,i)=>tone(n,n*.92,i*.055,.07,.04));tone(220,110,.28,.22,.035,'triangle')}
     if(name==='perfect'){tone(1319,1319,.03,.09,.03);tone(1760,1760,.08,.14,.03,'triangle')}
     if(name==='truck'){tone(140,70,0,.16,.06,'sawtooth');tone(300,120,0,.12,.025)}
     if(name==='trucked'){tone(95,38,0,.22,.12,'square');tone(60,30,.02,.28,.09,'sawtooth');tone(520,780,.06,.09,.03)}
