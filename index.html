@@ -208,14 +208,20 @@ i:nth-child(2){background:#ffa337}i:last-child{background:#ffdc66}
 #game[data-state="over"] .alltime{order:2}
 #game[data-state="over"] .tip{order:3;margin-top:1vh;color:var(--gold);font-size:clamp(10px,calc(1.15 * var(--u)),20px);letter-spacing:.06em;text-shadow:0 .14em 0 var(--ink)}
 #game[data-state="over"] #start{order:4}
-#game[data-state="over"] #challenge{order:5}
-#game[data-state="over"].brag #challenge{order:4}
+#game[data-state="over"] .chalrow{order:5}
+#game[data-state="over"].brag .chalrow{order:4}
 #game[data-state="over"].brag #start{order:5}
 #game[data-state="over"] .offer,#game[data-state="over"] .join{order:6}
 #game[data-state="over"] .join{margin-top:1.4vh;padding:.7em 1em .8em;background:#0d1639f2;box-shadow:0 0 0 var(--pixel) var(--ink);font-size:clamp(10px,calc(1.2 * var(--u)),20px);letter-spacing:.06em;pointer-events:auto}
 #game[data-state="over"] .join:not(.open){display:none}
 #challenge{display:none}
 #game[data-state="over"] #challenge{display:inline-flex}
+/* Phones: the challenge opens the share sheet (mostly private texts), so a small X button sits beside it for public posts. */
+.chalrow{display:none}
+#game[data-state="over"] .chalrow{display:flex;align-items:center;justify-content:center;gap:.8em;margin-top:1.4vh}
+.chalrow>*{margin-top:0!important}
+.xpost{display:none;text-decoration:none}
+#game[data-state="over"].touchshare .xpost{display:inline-flex}
 .chal .inside svg{width:.8em;fill:currentColor}
 .chal .inside>span{display:flex;flex-direction:column;align-items:center}
 .chal small{font-size:.5em;color:#ffe2c8;margin-top:.25em}
@@ -360,7 +366,7 @@ a.offer{text-decoration:none}
       <div class="alltime" id="allTime" hidden></div>
       <div class="endcard" id="endcard">
         <div class="tip" id="tip"></div>
-        <button class="primary small chal" id="challenge" type="button"><span class="inside"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M5 0h2v1h1v1h1v1H7v6H5V3H3V2h1V1h1zM0 5h4v2H2v5h8V7H8V5h4v9H0z"/></svg><span><span id="chalText">CHALLENGE A FRIEND</span><small id="chalSub"></small></span></span></button>
+        <div class="chalrow"><button class="primary small chal" id="challenge" type="button"><span class="inside"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M5 0h2v1h1v1h1v1H7v6H5V3H3V2h1V1h1zM0 5h4v2H2v5h8V7H8V5h4v9H0z"/></svg><span><span id="chalText">CHALLENGE A FRIEND</span><small id="chalSub"></small></span></span></button><a class="primary small xpost" id="postX" target="_blank" rel="noopener"><span class="inside">POST ON X</span></a></div>
         <button class="offer" id="offer" type="button"><span class="offerIcon" id="offerIcon"></span><span class="offerText"><b id="offerHead"></b><small id="offerSub"></small></span><span class="go">&gt;</span></button>
         <a class="offer" id="offerLink" target="_blank" rel="noopener" hidden><span class="offerIcon" id="linkIcon"></span><span class="offerText"><b id="linkHead"></b><small id="linkSub"></small></span><span class="go">&gt;</span></a>
         <div class="offer gear" id="offerGear" hidden><a class="gearbtn" id="gearTee" target="_blank" rel="noopener sponsored"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h2v1h2V1h2v1h2v1h1v1h1v1h1v4h-3v6H3V9H0V5h1V4h1V3h1V2h2z"/></svg><span>CHUNGUS TEE<small>BREAKINGT</small></span></a><a class="gearbtn" id="gearJersey" target="_blank" rel="noopener sponsored"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h2v1h2V1h2v1h2v1h1v1h1v1h1v4h-3v6H3V9H0V5h1V4h1V3h1V2h2z"/></svg><span>CHUNGUS JERSEY<small>FANATICS</small></span></a></div>
@@ -1877,12 +1883,18 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     setTimeout(()=>ui.share.textContent='MORE',2600);
   }
   ui.share.addEventListener('click',e=>{e.stopPropagation();track('share',{type:'more'});shareScore()});
+  root.classList.toggle('touchshare',matchMedia('(pointer:coarse)').matches&&!!navigator.share);
   // Challenge a Friend: phones get the share sheet with the score card, computers get an X post.
   ui.challenge.addEventListener('click',e=>{
     e.stopPropagation();e.currentTarget.blur();
     const brag=root.classList.contains('brag');
     if(matchMedia('(pointer:coarse)').matches&&navigator.share){track('share',{type:'challenge',brag});shareScore()}
     else{track('share',{type:'challenge-x',brag});window.open('https://x.com/intent/post?text='+encodeURIComponent(shareMsg()),'_blank','noopener')}
+  });
+  document.getElementById('postX').addEventListener('click',e=>{
+    e.stopPropagation();
+    track('share',{type:'x-post',brag:root.classList.contains('brag')});
+    e.currentTarget.href='https://x.com/intent/post?text='+encodeURIComponent(shareMsg());
   });
   // One offer per end screen. The first five games always offer the tips signup. After that
   // the card rotates: tips, both gear buttons, The Daily Bear, YouTube. Tips drop out once they join.
