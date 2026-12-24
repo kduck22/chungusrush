@@ -7,7 +7,7 @@ const TIPS_AUTOMATION_ID = 'aut_ddf40260-0b76-4485-886b-c3a3ab09b031';
 // Signups only from the game itself (and Netlify preview links), not from other websites.
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?chungusrush\.com|[a-z0-9-]+\.netlify\.app)$/;
 // Each network address gets at most this many signups an hour, so a bot can't flood the list.
-const PER_HOUR = 10;
+const PER_HOUR = 20;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export default async (request, context) => {
@@ -18,6 +18,11 @@ export default async (request, context) => {
   try { body = await request.json(); } catch { return json({ ok: false, error: 'bad request' }, 400); }
   const email = String(body.email || '').trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return json({ ok: false, error: 'bad email' }, 400);
+  // Hidden field that people never see. Bots that fill in every box get a fake "ok" and nothing else.
+  if (body.website) return json({ ok: true });
+  // Chungus hoodie giveaway: 18+ US residents only, one entry per person.
+  const giveaway = body.giveaway === true;
+  if (giveaway && body.adult !== true) return json({ ok: false, error: 'age' }, 400);
 
   const ip = String(context?.ip || request.headers.get('x-nf-client-connection-ip') || 'unknown').replace(/[^0-9a-fA-F:.]/g, '');
   try {
@@ -28,6 +33,36 @@ export default async (request, context) => {
     recent.push(now);
     await store.setJSON('ip-' + ip, recent);
   } catch {}
+
+  const api = (path, init = {}) => fetch(`https://api.beehiiv.com/v2/publications/${process.env.BEEHIIV_PUB_ID}${path}`, {
+    ...init,
+    headers: { 'Authorization': `Bearer ${process.env.BEEHIIV_API_KEY}`, 'Content-Type': 'application/json' }
+  });
+  const tag = (id, tags) => api(`/subscriptions/${id}/tags`, { method: 'POST', body: JSON.stringify({ tags }) }).catch(() => {});
+
+  if (giveaway) {
+    // One entry per person: Gmail ignores dots and anything after a +, so those count as one address.
+    const key = 'e-' + canonical(email);
+    let entries = null;
+    try { entries = getStore('chungus-giveaway'); if (await entries.get(key)) return json({ ok: true, already: true }); } catch {}
+    // Readers already on the list are entered and tagged, but skip the welcome emails.
+    let existing = null;
+    try {
+      const r = await api(`/subscriptions/by_email/${encodeURIComponent(email)}`);
+      if (r.ok) { const { data } = await r.json(); if (data && data.status === 'active') existing = data; }
+    } catch {}
+    if (existing) {
+      await tag(existing.id, ['chungus', GIVEAWAY_TAG]);
+    } else {
+      let r = await subscribeNew(api, email, [TIPS_AUTOMATION_ID]);
+      if (r.status === 429) { await sleep(2000); r = await subscribeNew(api, email, [TIPS_AUTOMATION_ID]); }
+      if (!r.ok && r.status !== 429) r = await subscribeNew(api, email, null);
+      if (!r.ok) return json({ ok: false, error: 'beehiiv ' + r.status }, 502);
+      try { const { data } = await r.json(); if (data && data.id) await tag(data.id, ['chungus', GIVEAWAY_TAG]); } catch {}
+    }
+    try { if (entries) await entries.setJSON(key, { email, at: new Date().toISOString(), existing: !!existing }); } catch {}
+    return json({ ok: true, existing: !!existing });
+  }
 
   // Game signups skip Beehiiv's standard welcome email. They go into the
   // "Chungus Rush: Tips + Welcome" automation instead (tips email, then the welcome journey).
@@ -66,4 +101,27 @@ export default async (request, context) => {
   return json({ ok: true });
 };
 export const config = { path: '/api/subscribe' };
+const GIVEAWAY_TAG = 'hoodie-giveaway';
+// New giveaway entrants (and lapsed readers, who opted in again by entering) join the list and get
+// the Chungus automation: tips email, then the welcome journey.
+const subscribeNew = (api, email, automationIds) => api('/subscriptions', {
+  method: 'POST',
+  body: JSON.stringify({
+    email,
+    reactivate_existing: true,
+    send_welcome_email: false,
+    utm_source: 'chungusrush',
+    utm_medium: 'game',
+    utm_campaign: 'hoodie-giveaway',
+    referring_site: 'chungusrush.com',
+    ...(automationIds ? { automation_ids: automationIds } : {})
+  })
+});
+function canonical(email) {
+  let [user, domain] = email.split('@');
+  if (domain === 'googlemail.com') domain = 'gmail.com';
+  user = user.split('+')[0];
+  if (domain === 'gmail.com') user = user.replace(/\./g, '');
+  return user + '@' + domain;
+}
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
