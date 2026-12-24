@@ -251,6 +251,10 @@ a.offer{text-decoration:none}
 .join .age{display:flex;align-items:center;gap:.5em;color:#d7e3ff;font-size:.85em;cursor:pointer}
 .join .age input{width:1.25em;height:1.25em;margin:0;accent-color:#e8641b;flex:none}
 .join .age a{color:#ffdd4e}
+.hoodlink{color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.08em;pointer-events:auto}
+.join .fine{color:#9fb0da;font-size:.8em}
+.join.done .fine{display:none}
+.join.gone{display:none!important}
 .join .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .join.done .age{display:none}
 .join small:empty{display:none}
@@ -339,13 +343,13 @@ a.offer{text-decoration:none}
       <div class="shopbox b7box" role="dialog" aria-label="Bears By 7 tips">
         <div class="shophead"><span></span><button class="chip" id="b7Close" type="button" aria-label="Close">X</button></div>
         <img class="b7logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABaCAYAAABHeVPzAAAHKklEQVR4nO2dPUhlRxSAj0u2ceMaMYUurG4kTRBSpDW1ICx2ipBmSWGxtWm3sN3UFhZhy8V0EghsvWktAg8hhclTiFsoqIvbCCbFY57nzTszc87MmTtz5X2wsN53Z+7c8z9z/wBGjBjRYh5/+d1/pceQwljpAXBxCbq7fg7ze9Nkm6uzg+rPr8oBUsLurp+L+miLUooOxmfVXL75fREOVzrs/WtTTCMH1RA0QE/YXNqiFNUD+BKi1Kq5nHZ2YXZxk7WvRCkAzSgmuqMSVn3a2R3aNru46dzORcNbAOIUE2xQQ5l3ebwPk3Orwf3GJ2YAAODTxw/RxxqfmElqbxNSSv/HkKAvj/fFBzdCi2lr9xHqx1ZQynil7XE7HAE43vIZ3ugKH6aji60l9qC++PmPgZOQtMV9AECwH3wsLIyU8XLbu44NEJYngKUATczgjRC1+st1LNyHRHH2sU1O4+YVUgHDiVEvJkqRhpKUcKcJVVxQSknyAMriuNbDtVZXyKF+D3lC7Hi1vJjCqwBT3vkqkNjEFeo31N/k3GqjidZu60JaEgc9QFJPN4FtjdKYHcPF1lLQC0wJbMuLUggmOQmnxFxJWUn9FuMFOcbL8QwXSQrwWV7IYlLaxiLNT1R+ce1rJm/GE7hkK0NzkrvSkXqWax7AIVsVFFORcMgV76nxuMYoqbxCJHtA7qpCEyphY8Hh8bjGdnm8r5r4q03CpWh6TNmSsEZbbliQrvngNlQIyV3WYh40diRFJudW+/9i2roo4ZHZqqCc03eA9HV7nydQZWion1iyekCsleYmNC7pmFPOU+QBKdqObctpJy11sff4+peMWToBM7AVkGLJOb0g17ia8lyWAmK1GyIlhudqm+tcXbSyCrpPVLEWJL2VJQe+C+g5GXlAYarwAEPuuQNFk7NeipEHFGakgMKMFFCYkQIKM1JAYaqqgv4++ketr68Wnqn1lROWAqQPNnApNfnxoXmunGcfRiGoMFWFoKmdH1T6KTGhi+XeeYBE+KVnwQBMD5A8xyWjtyycmgs0F/PynSuNOARpPj9VCyWLgeI5IPYCCGUIbQs/ABFlqLEW6hYO+6E8+6456jJfTNmHLVYz/PT6ajacqXoA93HSmkgJP762XMPIem+oUUiuG57wSTYRfmyB+56CnN+bhvGJcJ+q94ZSD06k3LpNkSth+izWHJNr1Wa/+b3eefvyXEQZOpj8XHGea/nysk8v+WJlUuMwiZ4S/KOFp3B9dAKPFp6Sx7k+Oum/y+jTxw9OJRSvgmLJeSE/JHjq/y58L5QCKHx7uhTNOQgWCmWdtvA5wvbhGnt0GUoRE+dT31SikXx95+cT/MOXb+FmZ2No+/XRydC2npKHPSraAzjCzlWS6tf+w4nWJXhK6A9fvgUAIJUB4J9stiYHaFY/rr5iFIsVQll+CLECariLzaARfjiWjy38Zmdj4G/zfxeh+UBQAeZJ7/JPzLsrk1jshzxs4RvrNoKmhH2zsxFl+Qbv9YDZxc2+4EOP3OckV/VjCCkVC94oxOAS/t1s2L/YSCrgcKUzUBlgJUgUId1fgkb4wWMLJV07wV5sLbEt35Ynph+Crs4OxqZ2eq8uMxZxuNLpzxBtJTQVkrD1a4afb3+8gsm5Veiun3vjPoYTboyHGcu3S9zeq8q6/W1DOeDq7GBsfm9QCQBAKgL/bcPNHV+v/eX9/c9fHnt/l0CFn/m9aeiuDy8p4MpG+mD2+MTMkMXfCX8Q7xv9sDcY8JoJduHZxc2gMGMwCtBY+cQKMOtWml5FLdq5BG/wVkExYSlGCTPPPie3v3uV556B5e1bANBTgkvwAILXVoaQesNpZxfW3jzndk+CFWCOrWX9AABrb57Du1cPohXgWqYOWT2GbWI9b+iO4RPB2d0uWWcXN+H96yfc7r3knPwtb9/2S8YQZh9cYtpWP7XTHZO8QTfp1cX44PZ6Ok7C3//0r7h/yvoB4jwAC3d5+xZ+ffEbAMCAh3LCHa7puUk2RNJLqKVhSaKIJsJP6PhmX1zJaQnekLQY50rSAD1FuOYOEkVohh+TfH28f/2kZzgvhktoatk69U3qKquhZu4AcCcwV7Vk/o4JSzFwV1FNvqLmL9pWj1H/QAE3LIW8wYSgJsJP3+ohbPXaH3VQvx4gCUsAzXkDFX64Vq8VbiiyXZDRDksx9/L4wo/L6nOGG4rGviEjDUt2CIqBCj/4ixtNhxuKRr8cJJk7aF4DWN6+LZZkQzT+6SbzpY6QIjQv6I9PzFRl9Zhi3xHTqpZ81JBkQxT/qlyuJY1akmyI4goACIcliTdgq68t3FAUHwBGEpYoJXCsvmS4oahiEDacsIS9wWX1tYUbiqoGg5GEpbZZPaa6AdlwwlLbrB5T7cAwnLkDQJ1JNkT1A8S4FNGWcEPRikHaUGEJoD1Wj2nVYDHYG9pm9feKGj63O6LF/A+viunXRZQdswAAAABJRU5ErkJggg==" alt="Bears By 7">
-        <div class="b7pitch"><b>WIN A CHUNGUS HOODIE</b>BEARS BY 7 IS THE FREE NEWSLETTER FOR CHICAGO BEARS FANS. ENTER YOUR EMAIL AND YOU ARE IN THE DRAWING. WE PICK A WINNER AFTER THE LAST REGULAR SEASON GAME.</div>
+        <div class="b7pitch"><b><a class="hoodlink" href="https://breakingt.com/products/kyle-monangai-big-chungus-bunny?rfsn=3957281.bc6f3" target="_blank" rel="noopener sponsored">WIN A CHUNGUS HOODIE FROM BREAKINGT</a></b>ENTER FREE AND GET THE BEARS BY 7 NEWSLETTER FOR CHICAGO BEARS FANS. WE PICK A WINNER AFTER THE LAST REGULAR SEASON GAME.</div>
         <form class="join open" id="join2" novalidate>
           <div class="row"><input id="email2" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required aria-label="Email"><button class="chip hot" type="submit" id="joinBtn2">ENTER TO WIN</button></div>
           <label class="age"><input type="checkbox" id="adult2"> I AM 18+ AND LIVE IN THE US. <a href="/rules.html" target="_blank" rel="noopener">RULES</a></label>
           <input class="hp" id="hp2" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <small id="joinMsg2"></small>
-          <span class="b7fine">FREE. UNSUBSCRIBE ANY TIME.</span>
+          <span class="b7fine">FREE TO ENTER. UNSUB ANYTIME.</span>
         </form>
       </div>
     </div>
@@ -374,6 +378,7 @@ a.offer{text-decoration:none}
           <label class="age"><input type="checkbox" id="adult"> I AM 18+ AND LIVE IN THE US. <a href="/rules.html" target="_blank" rel="noopener">RULES</a></label>
           <input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <small id="joinMsg"></small>
+          <span class="fine">FREE TO ENTER. UNSUB ANYTIME.</span>
         </form>
         <div class="shop oldshare">
           <a class="chip" id="shirt" target="_blank" rel="noopener sponsored">CHUNGUS TEE / BREAKINGT</a>
@@ -1902,7 +1907,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
     // Tips turn: the email box shows right away, no extra tap. Other turns: the link or gear card.
     const showForm=offerKind==='tips'&&!done;
     ui.join.classList.toggle('open',showForm);
-    if(showForm)ui.joinLabel.innerHTML='<b>WIN A CHUNGUS HOODIE</b>ENTER FREE WITH THE BEARS BY 7 NEWSLETTER';
+    if(showForm)ui.joinLabel.innerHTML='<b><a class="hoodlink" href="https://breakingt.com/products/kyle-monangai-big-chungus-bunny?rfsn=3957281.bc6f3" target="_blank" rel="noopener sponsored">WIN A CHUNGUS HOODIE FROM BREAKINGT</a></b>ENTER FREE AND GET THE BEARS BY 7 NEWSLETTER';
     ui.offer.hidden=true;get('offerLink').hidden=!link;get('offerGear').hidden=offerKind!=='gear';
     if(offerKind==='tips'){ui.offerIcon.innerHTML='<img src="data:image/png;base64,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" alt="">';ui.offerHead.textContent='GET FREE TIPS TO BEAT '+race.yards;ui.offerSub.textContent='FROM THE BEARS BY 7 NEWSLETTER'}
     else if(offerKind==='dailybear'){get('offerLink').href=DAILY_BEAR;get('linkIcon').innerHTML=PUZZLE_SVG;get('linkHead').textContent='PLAY THE DAILY BEAR PUZZLE';get('linkSub').textContent='A NEW BEARS PUZZLE EVERY DAY'}
@@ -1953,6 +1958,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
   // The hoodie giveaway replaced the tips signup. "entered" is its own flag, so people who
   // joined for tips before the giveaway still see the entry box once.
   const ENTERED_KEY='chungusRush2.entered';
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.hoodlink'))track('gear',{item:'hoodie',from:'giveaway'})});
   function joined(msg){
     msg=msg||'YOU ARE ENTERED. GOOD LUCK!';
     ui.join.classList.add('done');ui.joinOpen.hidden=true;ui.joinMsg.textContent=msg;
@@ -1974,6 +1980,8 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
         const d=await res.json().catch(()=>({}));
         try{localStorage.setItem(ENTERED_KEY,'1')}catch{}
         joined(d.already?'YOU WERE ALREADY ENTERED. GOOD LUCK!':d.existing?'YOU ARE ENTERED. THANKS FOR READING!':'YOU ARE ENTERED. CHECK YOUR INBOX!');
+        // Show the confirmation for a moment, then the entry box leaves the end screen for good.
+        setTimeout(()=>ui.join.classList.add('gone'),3000);
         track('signup',{yards,from,existing:!!d.existing});
       }catch{msg.textContent='COULD NOT ENTER YOU. TRY AGAIN.'}
       btn.disabled=false;
