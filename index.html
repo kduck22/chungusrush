@@ -693,7 +693,7 @@ const Rush = (() => {
         }
         if(dx< -spec.right-20){
           o.passed=true; this.cleared++; this.hurdles++;
-          this.bonus+=3;
+          this.bonus+=5;
           // Hurdling a man you could have trucked resets the Chungus meter.
           if(spec.truck&&this.chungus<=0)this.combo=0;
           this.emit('clear',o);
@@ -1502,7 +1502,7 @@ function drawTitle(canvas, heading='CHUNGUS', sub='RUSH') {
       puff(heroX-7*units,ground-1,name==='jump'?1.35:1.7);
     }else if(name==='clear'){
       puff(heroX-10*units,ground-32*units,.85,true);
-      floating('HURDLE +3',heroX-18*units,ground-57*units,'#fff383',.58);
+      floating('HURDLE +5',heroX-18*units,ground-57*units,'#fff383',.58);
     }else if(name==='truck'){
       puff(heroX-12*units,ground-1,1.1);
     }else if(name==='trucked'){
