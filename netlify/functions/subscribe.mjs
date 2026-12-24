@@ -4,6 +4,9 @@
 //   BEEHIIV_PUB_ID   (starts with pub_)
 import { getStore } from '@netlify/blobs';
 const TIPS_AUTOMATION_ID = 'aut_ddf40260-0b76-4485-886b-c3a3ab09b031';
+// "Chungus Rush: Giveaway entry (current readers)": one thank-you email with the tips, for readers
+// who were already subscribed when they entered. It must be live in Beehiiv with its API trigger on.
+const ENTRY_AUTOMATION_ID = 'aut_f08bbc12-a6f4-4153-a81e-51e0415eddea';
 // Signups only from the game itself (and Netlify preview links), not from other websites.
 const ALLOWED_ORIGIN = /^https:\/\/((www\.)?chungusrush\.com|[a-z0-9-]+\.netlify\.app)$/;
 // Each network address gets at most this many signups an hour, so a bot can't flood the list.
@@ -45,7 +48,7 @@ export default async (request, context) => {
     const key = 'e-' + canonical(email);
     let entries = null;
     try { entries = getStore('chungus-giveaway'); if (await entries.get(key)) return json({ ok: true, already: true }); } catch {}
-    // Readers already on the list are entered and tagged, but skip the welcome emails.
+    // Readers already on the list are entered and tagged, and get a thank-you email instead of the welcome emails.
     let existing = null;
     try {
       const r = await api(`/subscriptions/by_email/${encodeURIComponent(email)}`);
@@ -53,6 +56,9 @@ export default async (request, context) => {
     } catch {}
     if (existing) {
       await tag(existing.id, ['chungus']);
+      const enroll = () => api(`/automations/${ENTRY_AUTOMATION_ID}/journeys`, { method: 'POST', body: JSON.stringify({ subscription_id: existing.id }) }).catch(() => null);
+      let r = await enroll();
+      if (r && r.status === 429) { await sleep(2000); await enroll(); }
     } else {
       let r = await subscribeNew(api, email, [TIPS_AUTOMATION_ID]);
       if (r.status === 429) { await sleep(2000); r = await subscribeNew(api, email, [TIPS_AUTOMATION_ID]); }
