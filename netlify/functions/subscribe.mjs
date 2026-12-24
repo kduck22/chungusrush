@@ -52,13 +52,13 @@ export default async (request, context) => {
       if (r.ok) { const { data } = await r.json(); if (data && data.status === 'active') existing = data; }
     } catch {}
     if (existing) {
-      await tag(existing.id, ['chungus', GIVEAWAY_TAG]);
+      await tag(existing.id, ['chungus']);
     } else {
       let r = await subscribeNew(api, email, [TIPS_AUTOMATION_ID]);
       if (r.status === 429) { await sleep(2000); r = await subscribeNew(api, email, [TIPS_AUTOMATION_ID]); }
       if (!r.ok && r.status !== 429) r = await subscribeNew(api, email, null);
       if (!r.ok) return json({ ok: false, error: 'beehiiv ' + r.status }, 502);
-      try { const { data } = await r.json(); if (data && data.id) await tag(data.id, ['chungus', GIVEAWAY_TAG]); } catch {}
+      try { const { data } = await r.json(); if (data && data.id) await tag(data.id, ['chungus']); } catch {}
     }
     try { if (entries) await entries.setJSON(key, { email, at: new Date().toISOString(), existing: !!existing }); } catch {}
     return json({ ok: true, existing: !!existing });
@@ -101,7 +101,6 @@ export default async (request, context) => {
   return json({ ok: true });
 };
 export const config = { path: '/api/subscribe' };
-const GIVEAWAY_TAG = 'hoodie-giveaway';
 // New giveaway entrants (and lapsed readers, who opted in again by entering) join the list and get
 // the Chungus automation: tips email, then the welcome journey.
 const subscribeNew = (api, email, automationIds) => api('/subscriptions', {
